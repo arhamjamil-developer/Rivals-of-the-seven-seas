@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad3191efb306ee5498e6d0bd58dcfe78, type: 3}
+  m_Name: Boma
+  m_EditorClassIdentifier: Assembly-CSharp::Rivals.Characters.PirateUnitProfile
+  displayName: Boma
+  faction: 0
+  signatureName: Drop Anchor
+  signatureDescription: Plant the anchor to brace against forced movement and guard
+    a nearby ally.
+  portrait: {fileID: 21300000, guid: e2ba3711c93b9b74688830c53cfc5e1b, type: 3}
+  unitPrefab: {fileID: 6319613676364800920, guid: c45b5f757a9f2304085f34cfab59359a, type: 3}

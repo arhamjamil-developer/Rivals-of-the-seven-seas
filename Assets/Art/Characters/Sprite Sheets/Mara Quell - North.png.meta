@@ -1,0 +1,1498 @@
+fileFormatVersion: 2
+guid: 1d14361db4ad3fe47bad388d8813b192
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6766727747533093469
+    second: Mara Quell - North_0
+  - first:
+      213: -1284157157866591377
+    second: Mara Quell - North_1
+  - first:
+      213: -2108443702217719281
+    second: Mara Quell - North_2
+  - first:
+      213: -1272978562394668819
+    second: Mara Quell - North_3
+  - first:
+      213: -5494852704684875402
+    second: Mara Quell - North_4
+  - first:
+      213: 4282024027709774172
+    second: Mara Quell - North_5
+  - first:
+      213: -7768650835129750025
+    second: Mara Quell - North_6
+  - first:
+      213: 6194213797976576504
+    second: Mara Quell - North_7
+  - first:
+      213: -8387717399249416088
+    second: Mara Quell - North_8
+  - first:
+      213: 4891778156804749968
+    second: Mara Quell - North_9
+  - first:
+      213: -5457339791515545378
+    second: Mara Quell - North_10
+  - first:
+      213: -2758324879153996605
+    second: Mara Quell - North_11
+  - first:
+      213: 1234064243073234630
+    second: Mara Quell - North_12
+  - first:
+      213: 1010991360565438096
+    second: Mara Quell - North_13
+  - first:
+      213: 6236815210466250095
+    second: Mara Quell - North_14
+  - first:
+      213: -5077365748250338246
+    second: Mara Quell - North_15
+  - first:
+      213: -1156821758624283409
+    second: Mara Quell - North_16
+  - first:
+      213: -8989421172657861739
+    second: Mara Quell - North_17
+  - first:
+      213: -8015466320773371285
+    second: Mara Quell - North_18
+  - first:
+      213: -8331099290187757259
+    second: Mara Quell - North_19
+  - first:
+      213: 8067307384655440420
+    second: Mara Quell - North_20
+  - first:
+      213: 6270664677156453348
+    second: Mara Quell - North_21
+  - first:
+      213: 7648128611993795392
+    second: Mara Quell - North_22
+  - first:
+      213: 2681485163117925746
+    second: Mara Quell - North_23
+  - first:
+      213: -469550414622719321
+    second: Mara Quell - North_24
+  - first:
+      213: -7385010811171763421
+    second: Mara Quell - North_25
+  - first:
+      213: 1694294980894361203
+    second: Mara Quell - North_26
+  - first:
+      213: 6937486855960515928
+    second: Mara Quell - North_27
+  - first:
+      213: -6474688746707857015
+    second: Mara Quell - North_28
+  - first:
+      213: -2418332842213900813
+    second: Mara Quell - North_29
+  - first:
+      213: -5479148358339903198
+    second: Mara Quell - North_30
+  - first:
+      213: -9017604323980223977
+    second: Mara Quell - North_31
+  - first:
+      213: -8997434210660505453
+    second: Mara Quell - North_32
+  - first:
+      213: 6650231810931244425
+    second: Mara Quell - North_33
+  - first:
+      213: 530020595793197850
+    second: Mara Quell - North_34
+  - first:
+      213: -8938861301851763956
+    second: Mara Quell - North_35
+  - first:
+      213: 3567146807482384753
+    second: Mara Quell - North_36
+  - first:
+      213: 3270143412353467563
+    second: Mara Quell - North_37
+  - first:
+      213: -1424503984446746093
+    second: Mara Quell - North_38
+  - first:
+      213: 789395205058088674
+    second: Mara Quell - North_39
+  - first:
+      213: -4333684923060878325
+    second: Mara Quell - North_40
+  - first:
+      213: 506186663861540987
+    second: Mara Quell - North_41
+  - first:
+      213: 8289792636791797243
+    second: Mara Quell - North_42
+  - first:
+      213: 2788612021901714872
+    second: Mara Quell - North_43
+  - first:
+      213: -6424938431554975631
+    second: Mara Quell - North_44
+  - first:
+      213: 1443054878843093979
+    second: Mara Quell - North_45
+  - first:
+      213: -7192868318404939199
+    second: Mara Quell - North_46
+  - first:
+      213: 7122201936420111905
+    second: Mara Quell - North_47
+  - first:
+      213: 3600810479514806755
+    second: Mara Quell - North_48
+  - first:
+      213: -6572345986678916834
+    second: Mara Quell - North_49
+  - first:
+      213: 2087515733092191896
+    second: Mara Quell - North_50
+  - first:
+      213: 182370962223310163
+    second: Mara Quell - North_51
+  - first:
+      213: -2561380521316518514
+    second: Mara Quell - North_52
+  - first:
+      213: 8734595025446196355
+    second: Mara Quell - North_53
+  - first:
+      213: 1802693011917410285
+    second: Mara Quell - North_54
+  - first:
+      213: 5135278141187596253
+    second: Mara Quell - North_55
+  - first:
+      213: 604162996519542232
+    second: Mara Quell - North_56
+  - first:
+      213: -693531957869563969
+    second: Mara Quell - North_57
+  - first:
+      213: -3182914585258565114
+    second: Mara Quell - North_58
+  - first:
+      213: 1043811358633030677
+    second: Mara Quell - North_59
+  - first:
+      213: -5674805154100012464
+    second: Mara Quell - North_60
+  - first:
+      213: 3576639398988090675
+    second: Mara Quell - North_61
+  - first:
+      213: 2938987626345608966
+    second: Mara Quell - North_62
+  - first:
+      213: -6124096972516041849
+    second: Mara Quell - North_63
+  - first:
+      213: -5352639622376216864
+    second: Mara Quell - North_64
+  - first:
+      213: -7526423706945404588
+    second: Mara Quell - North_65
+  - first:
+      213: 542191325008447019
+    second: Mara Quell - North_66
+  - first:
+      213: 443210011070938543
+    second: Mara Quell - North_67
+  - first:
+      213: -556509864399741079
+    second: Mara Quell - North_68
+  - first:
+      213: -3421212184474445918
+    second: Mara Quell - North_69
+  - first:
+      213: -5371587241941239147
+    second: Mara Quell - North_70
+  - first:
+      213: -5741954623934223420
+    second: Mara Quell - North_71
+  - first:
+      213: -5186013696326690549
+    second: Mara Quell - North_72
+  - first:
+      213: -6296180118041694553
+    second: Mara Quell - North_73
+  - first:
+      213: 6689396411900351017
+    second: Mara Quell - North_74
+  - first:
+      213: -8889610910978096223
+    second: Mara Quell - North_75
+  - first:
+      213: 697591497336973527
+    second: Mara Quell - North_76
+  - first:
+      213: 117894580307105511
+    second: Mara Quell - North_77
+  - first:
+      213: 5953090662953622331
+    second: Mara Quell - North_78
+  - first:
+      213: -4370648559115781036
+    second: Mara Quell - North_79
+  - first:
+      213: -8863567734984640286
+    second: Mara Quell - North_80
+  - first:
+      213: -1559342098394704728
+    second: Mara Quell - North_81
+  - first:
+      213: -8025245842768163690
+    second: Mara Quell - North_82
+  - first:
+      213: 2518313387506484084
+    second: Mara Quell - North_83
+  - first:
+      213: -6578453947095210257
+    second: Mara Quell - North_84
+  - first:
+      213: -3061134998406461610
+    second: Mara Quell - North_85
+  - first:
+      213: 631015306497960001
+    second: Mara Quell - North_86
+  - first:
+      213: -4204090592634039132
+    second: Mara Quell - North_87
+  - first:
+      213: 5179056218770011594
+    second: Mara Quell - North_88
+  - first:
+      213: -7738800408688527567
+    second: Mara Quell - North_89
+  - first:
+      213: -2376116989390506209
+    second: Mara Quell - North_90
+  - first:
+      213: 378147827912566289
+    second: Mara Quell - North_91
+  - first:
+      213: 5763682863758996547
+    second: Mara Quell - North_92
+  - first:
+      213: -5603257430500507656
+    second: Mara Quell - North_93
+  - first:
+      213: 6181932402666411566
+    second: Mara Quell - North_94
+  - first:
+      213: 6026056722040265497
+    second: Mara Quell - North_95
+  - first:
+      213: -3321239006200489051
+    second: Mara Quell - North_96
+  - first:
+      213: -5730459865756316456
+    second: Mara Quell - North_97
+  - first:
+      213: 4559571428598806194
+    second: Mara Quell - North_98
+  - first:
+      213: 9134164456243110072
+    second: Mara Quell - North_99
+  - first:
+      213: 725998964013377084
+    second: Mara Quell - North_100
+  - first:
+      213: -5700815568117826608
+    second: Mara Quell - North_101
+  - first:
+      213: 6521298357800014862
+    second: Mara Quell - North_102
+  - first:
+      213: 4238765776455821121
+    second: Mara Quell - North_103
+  - first:
+      213: 1639001248457486538
+    second: Mara Quell - North_104
+  - first:
+      213: 134373308054447652
+    second: Mara Quell - North_105
+  - first:
+      213: -4775171911953826415
+    second: Mara Quell - North_106
+  - first:
+      213: 7293766358130456965
+    second: Mara Quell - North_107
+  - first:
+      213: -6156886022215602064
+    second: Mara Quell - North_108
+  - first:
+      213: -4186388962048997374
+    second: Mara Quell - North_109
+  - first:
+      213: -7496839720080363363
+    second: Mara Quell - North_110
+  - first:
+      213: 9134356303746988704
+    second: Mara Quell - North_111
+  - first:
+      213: -9193864636624717826
+    second: Mara Quell - North_112
+  - first:
+      213: 3621233289694644205
+    second: Mara Quell - North_113
+  - first:
+      213: 4151249508688349201
+    second: Mara Quell - North_114
+  - first:
+      213: -8987863482364714644
+    second: Mara Quell - North_115
+  - first:
+      213: -358474025531520483
+    second: Mara Quell - North_116
+  - first:
+      213: -1732964555912746192
+    second: Mara Quell - North_117
+  - first:
+      213: 3987781273667410650
+    second: Mara Quell - North_118
+  - first:
+      213: 495248447274610504
+    second: Mara Quell - North_119
+  - first:
+      213: 2802862816924766620
+    second: Mara Quell - North_120
+  - first:
+      213: -2553319720213857187
+    second: Mara Quell - North_121
+  - first:
+      213: 7904832360416451088
+    second: Mara Quell - North_122
+  - first:
+      213: 2634131670882269454
+    second: Mara Quell - North_123
+  - first:
+      213: 8038839582641941627
+    second: Mara Quell - North_124
+  - first:
+      213: -4307414649874011140
+    second: Mara Quell - North_125
+  - first:
+      213: -1108923417080062865
+    second: Mara Quell - North_126
+  - first:
+      213: -4633087409795102558
+    second: Mara Quell - North_127
+  - first:
+      213: 1136000339653411677
+    second: Mara Quell - North_128
+  - first:
+      213: 1566678856880031675
+    second: Mara Quell - North_129
+  - first:
+      213: -3781765546677701586
+    second: Mara Quell - North_130
+  - first:
+      213: -2706556772081733974
+    second: Mara Quell - North_131
+  - first:
+      213: -2531441059919325608
+    second: Mara Quell - North_132
+  - first:
+      213: 2032139335645305379
+    second: Mara Quell - North_133
+  - first:
+      213: 2190987529959645563
+    second: Mara Quell - North_134
+  - first:
+      213: -4046869621583202341
+    second: Mara Quell - North_135
+  - first:
+      213: 5825515216768513397
+    second: Mara Quell - North_136
+  - first:
+      213: 4250203704603847700
+    second: Mara Quell - North_137
+  - first:
+      213: -2297383519136693656
+    second: Mara Quell - North_138
+  - first:
+      213: 4559731106477492701
+    second: Mara Quell - North_139
+  - first:
+      213: 6806191957033707667
+    second: Mara Quell - North_140
+  - first:
+      213: 6662325786079399648
+    second: Mara Quell - North_141
+  - first:
+      213: 4148724150180335336
+    second: Mara Quell - North_142
+  - first:
+      213: 4259096578602256713
+    second: Mara Quell - North_143
+  - first:
+      213: 4781069374586373715
+    second: Mara Quell - North_144
+  - first:
+      213: 7793278442454710388
+    second: Mara Quell - North_145
+  - first:
+      213: 6451497346069488272
+    second: Mara Quell - North_146
+  - first:
+      213: 3427316516217037878
+    second: Mara Quell - North_147
+  - first:
+      213: 49669968685257924
+    second: Mara Quell - North_148
+  - first:
+      213: 6169674593185278308
+    second: Mara Quell - North_149
+  - first:
+      213: 842617002914063178
+    second: Mara Quell - North_150
+  - first:
+      213: 7183518325939631832
+    second: Mara Quell - North_151
+  - first:
+      213: 2034953740143251796
+    second: Mara Quell - North_152
+  - first:
+      213: -502846991097798008
+    second: Mara Quell - North_153
+  - first:
+      213: 2916876390789775174
+    second: Mara Quell - North_154
+  - first:
+      213: -7633328112753836049
+    second: Mara Quell - North_155
+  - first:
+      213: -855027726323624879
+    second: Mara Quell - North_156
+  - first:
+      213: -1881693442996269727
+    second: Mara Quell - North_157
+  - first:
+      213: 4323292931279849315
+    second: Mara Quell - North_158
+  - first:
+      213: 1719926974933393592
+    second: Mara Quell - North_159
+  - first:
+      213: -3986010048693690463
+    second: Mara Quell - North_160
+  - first:
+      213: 6212409578331624996
+    second: Mara Quell - North_161
+  - first:
+      213: 6242732678347713137
+    second: Mara Quell - North_162
+  - first:
+      213: -7424825709710575736
+    second: Mara Quell - North_163
+  - first:
+      213: 2628254179537823497
+    second: Mara Quell - North_164
+  - first:
+      213: -2775341367849151249
+    second: Mara Quell - North_165
+  - first:
+      213: 2512416247660454674
+    second: Mara Quell - North_166
+  - first:
+      213: -2481385885177914641
+    second: Mara Quell - North_167
+  - first:
+      213: -8980723527794313698
+    second: Mara Quell - North_168
+  - first:
+      213: 678492088778652015
+    second: Mara Quell - North_169
+  - first:
+      213: -6961440463032435864
+    second: Mara Quell - North_170
+  - first:
+      213: 2894208120636723104
+    second: Mara Quell - North_171
+  - first:
+      213: 843785676892428022
+    second: Mara Quell - North_172
+  - first:
+      213: 8499690718844079130
+    second: Mara Quell - North_173
+  - first:
+      213: -717599557486856724
+    second: Mara Quell - North_174
+  - first:
+      213: 4792830858858686945
+    second: Mara Quell - North_175
+  - first:
+      213: 524051075317423659
+    second: Mara Quell - North_176
+  - first:
+      213: 2435698649543053698
+    second: Mara Quell - North_177
+  - first:
+      213: -2603700904319712746
+    second: Mara Quell - North_178
+  - first:
+      213: 8256583590021081905
+    second: Mara Quell - North_179
+  - first:
+      213: 7008724085954481831
+    second: Mara Quell - North_180
+  - first:
+      213: -5784782322526641879
+    second: Mara Quell - North_181
+  - first:
+      213: -1853323685612888362
+    second: Mara Quell - North_182
+  - first:
+      213: -8560666327812280804
+    second: Mara Quell - North_183
+  - first:
+      213: 5857089426667943841
+    second: Mara Quell - North_184
+  - first:
+      213: -4250148645094794918
+    second: Mara Quell - North_185
+  - first:
+      213: 100648397509029722
+    second: Mara Quell - North_186
+  - first:
+      213: -3058342542080737794
+    second: Mara Quell - North_187
+  - first:
+      213: 2856531772895835398
+    second: Mara Quell - North_188
+  - first:
+      213: -7535493821463420720
+    second: Mara Quell - North_189
+  - first:
+      213: 3399335267707168821
+    second: Mara Quell - North_190
+  - first:
+      213: 7312291963142430993
+    second: Mara Quell - North_191
+  - first:
+      213: -3503433839273031267
+    second: Mara Quell - North_192
+  - first:
+      213: 5104455442505500026
+    second: Mara Quell - North_193
+  - first:
+      213: -1279604625961327983
+    second: Mara Quell - North_194
+  - first:
+      213: 3848952962390065514
+    second: Mara Quell - North_195
+  - first:
+      213: 3199720128491890481
+    second: Mara Quell - North_196
+  - first:
+      213: 3303622956921785652
+    second: Mara Quell - North_197
+  - first:
+      213: 3017479631228311069
+    second: Mara Quell - North_198
+  - first:
+      213: 8356356562675060300
+    second: Mara Quell - North_199
+  - first:
+      213: -668398543239688845
+    second: Mara Quell - North_200
+  - first:
+      213: 6094882029658418265
+    second: Mara Quell - North_201
+  - first:
+      213: -4900226464582140189
+    second: Mara Quell - North_202
+  - first:
+      213: -1930497697883778330
+    second: Mara Quell - North_203
+  - first:
+      213: 8928459434609739750
+    second: Mara Quell - North_204
+  - first:
+      213: 6217025676209383472
+    second: Mara Quell - North_205
+  - first:
+      213: -7592829963567901807
+    second: Mara Quell - North_206
+  - first:
+      213: -7966734241655446981
+    second: Mara Quell - North_207
+  - first:
+      213: -7935868949636615658
+    second: Mara Quell - North_208
+  - first:
+      213: -709339374788171674
+    second: Mara Quell - North_209
+  - first:
+      213: 6257240689643608210
+    second: Mara Quell - North_210
+  - first:
+      213: 1243154658145076093
+    second: Mara Quell - North_211
+  - first:
+      213: 6963427963008822203
+    second: Mara Quell - North_212
+  - first:
+      213: 2543342535278826560
+    second: Mara Quell - North_213
+  - first:
+      213: 1502171540315309542
+    second: Mara Quell - North_214
+  - first:
+      213: -7355164624324839259
+    second: Mara Quell - North_215
+  - first:
+      213: -1388317006050326861
+    second: Mara Quell - North_216
+  - first:
+      213: -3078369624368173668
+    second: Mara Quell - North_217
+  - first:
+      213: -2980171213161112468
+    second: Mara Quell - North_218
+  - first:
+      213: 4237711717563920309
+    second: Mara Quell - North_219
+  - first:
+      213: 2693943494783079141
+    second: Mara Quell - North_220
+  - first:
+      213: -3235364682273713902
+    second: Mara Quell - North_221
+  - first:
+      213: 5848799665594547206
+    second: Mara Quell - North_222
+  - first:
+      213: 7559863087385884085
+    second: Mara Quell - North_223
+  - first:
+      213: -7497652128628644023
+    second: Mara Quell - North_224
+  - first:
+      213: -292169645055993367
+    second: Mara Quell - North_225
+  - first:
+      213: 593073455474218735
+    second: Mara Quell - North_226
+  - first:
+      213: -8224554280386395584
+    second: Mara Quell - North_227
+  - first:
+      213: -1181263744083908681
+    second: Mara Quell - North_228
+  - first:
+      213: 7027278210732299976
+    second: Mara Quell - North_229
+  - first:
+      213: -2059075301055515294
+    second: Mara Quell - North_230
+  - first:
+      213: -3449516854798684667
+    second: Mara Quell - North_231
+  - first:
+      213: 4271196216567647463
+    second: Mara Quell - North_232
+  - first:
+      213: 4142131861231614638
+    second: Mara Quell - North_233
+  - first:
+      213: 597182029671810215
+    second: Mara Quell - North_234
+  - first:
+      213: -4015322666623158017
+    second: Mara Quell - North_235
+  - first:
+      213: -4588677191795448381
+    second: Mara Quell - North_236
+  - first:
+      213: -471853555534393888
+    second: Mara Quell - North_237
+  - first:
+      213: -3082790318152742667
+    second: Mara Quell - North_238
+  - first:
+      213: 3865325175421776812
+    second: Mara Quell - North_239
+  - first:
+      213: -5857075186381732838
+    second: Mara Quell - North_240
+  - first:
+      213: -624166795322237264
+    second: Mara Quell - North_241
+  - first:
+      213: -2675302873356477812
+    second: Mara Quell - North_242
+  - first:
+      213: -9019367097418564733
+    second: Mara Quell - North_243
+  - first:
+      213: 6412764458269220744
+    second: Mara Quell - North_244
+  - first:
+      213: -4272511346078222191
+    second: Mara Quell - North_245
+  - first:
+      213: -2264269900169947088
+    second: Mara Quell - North_246
+  - first:
+      213: 1605649518737658281
+    second: Mara Quell - North_247
+  - first:
+      213: 4057550660724428282
+    second: Mara Quell - North_248
+  - first:
+      213: 8533587616732621900
+    second: Mara Quell - North_249
+  - first:
+      213: -462956057520839664
+    second: Mara Quell - North_250
+  - first:
+      213: 6756435583110758235
+    second: Mara Quell - North_251
+  - first:
+      213: -3247825028140733627
+    second: Mara Quell - North_252
+  - first:
+      213: 4840993312864201579
+    second: Mara Quell - North_253
+  - first:
+      213: 6302468113506002339
+    second: Mara Quell - North_254
+  - first:
+      213: -640429731362493322
+    second: Mara Quell - North_255
+  - first:
+      213: -7910567828253233759
+    second: Mara Quell - North_256
+  - first:
+      213: 6821009620232362953
+    second: Mara Quell - North_257
+  - first:
+      213: -7855221162853286925
+    second: Mara Quell - North_258
+  - first:
+      213: 1382297631553367457
+    second: Mara Quell - North_259
+  - first:
+      213: -406254311682019820
+    second: Mara Quell - North_260
+  - first:
+      213: 5708319735873541627
+    second: Mara Quell - North_261
+  - first:
+      213: 4267122691402242525
+    second: Mara Quell - North_262
+  - first:
+      213: 5259579724813325470
+    second: Mara Quell - North_263
+  - first:
+      213: 7838712380661203795
+    second: Mara Quell - North_264
+  - first:
+      213: -641983369879861303
+    second: Mara Quell - North_265
+  - first:
+      213: -1407804219062449782
+    second: Mara Quell - North_266
+  - first:
+      213: 44457206781863883
+    second: Mara Quell - North_267
+  - first:
+      213: -8735919928826524913
+    second: Mara Quell - North_268
+  - first:
+      213: 8030475475924661955
+    second: Mara Quell - North_269
+  - first:
+      213: -6509751548878137793
+    second: Mara Quell - North_270
+  - first:
+      213: 2320641238893869312
+    second: Mara Quell - North_271
+  - first:
+      213: -366059266169759525
+    second: Mara Quell - North_272
+  - first:
+      213: 6813734849567204969
+    second: Mara Quell - North_273
+  - first:
+      213: -7250032274466556824
+    second: Mara Quell - North_274
+  - first:
+      213: 166786525748541735
+    second: Mara Quell - North_275
+  - first:
+      213: -6481685884785259069
+    second: Mara Quell - North_276
+  - first:
+      213: 1361918898537108359
+    second: Mara Quell - North_277
+  - first:
+      213: 5717713671746001610
+    second: Mara Quell - North_278
+  - first:
+      213: 1383813485104031064
+    second: Mara Quell - North_279
+  - first:
+      213: -3828448358768468868
+    second: Mara Quell - North_280
+  - first:
+      213: -6560377596764146804
+    second: Mara Quell - North_281
+  - first:
+      213: -2203544425624433644
+    second: Mara Quell - North_282
+  - first:
+      213: -8470296568775132673
+    second: Mara Quell - North_283
+  - first:
+      213: -4333744290988781284
+    second: Mara Quell - North_284
+  - first:
+      213: 3054070643034349297
+    second: Mara Quell - North_285
+  - first:
+      213: 2694898946414258704
+    second: Mara Quell - North_286
+  - first:
+      213: 4330628306079843388
+    second: Mara Quell - North_287
+  - first:
+      213: 580791678517845067
+    second: Mara Quell - North_288
+  - first:
+      213: 8276693944022931034
+    second: Mara Quell - North_289
+  - first:
+      213: -3412813123832203608
+    second: Mara Quell - North_290
+  - first:
+      213: -9028057076204477154
+    second: Mara Quell - North_291
+  - first:
+      213: 6388923915673631615
+    second: Mara Quell - North_292
+  - first:
+      213: -8893165490088583213
+    second: Mara Quell - North_293
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 450
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 60
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Idle_01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e73c6a4b78d0d5429a645ca99d37723
+      internalID: -661894774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle_02
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46c26faf489f49c4b86ce22222089a95
+      internalID: 1942727357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle_03
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41d7b9a7711910d4c9ff70ce3d9a6fd2
+      internalID: -1161085764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Idle_04
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1280
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c2d8a2b1ea101b47b57a2dc356ff8bc
+      internalID: -1747052215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Move_01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 960
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 845189419a587b1449b4936e6e8a3556
+      internalID: 773108515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Move_02
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 960
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a33cc3eb6331624d81262e2330a74e4
+      internalID: 2018771183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Move_03
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 960
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a13ad81c0d93e2418ae89e511bd7b56
+      internalID: -907114488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Move_04
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 960
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42efc29aff4950647a2e17e09b0eb06f
+      internalID: 1917730257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Attack_01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e37cd4572f7cbd549acdb8a4b69118e4
+      internalID: -737179550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Attack_02
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 640
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98fdd2b0beb427b4ca2ef912d448cb52
+      internalID: -820053265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Attack_03
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a968ffe76f769f4085b1b5a79907e5f
+      internalID: 2110842453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Attack_04
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 640
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18d3d147138954245a75ebdf26e040ab
+      internalID: -792176265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hurt_01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e73f409401445242b0216e78ccbfa0f
+      internalID: -749563303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hurt_02
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb16c626baf697b4e89c297924a7dc46
+      internalID: -1564480071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hurt_03
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 610bf8dac8f17be40ac31ead0e6b1aac
+      internalID: 747516578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hurt_04
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 320
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35c2bd99d3541994a961b1adcdffb23d
+      internalID: -898593948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_01
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d93b2f7f7c7d204dab9e19c475e0ccb
+      internalID: 1684161355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_02
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9db0141a7ccb12641a077b399b4529bc
+      internalID: 1568221830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_03
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0a963fc1cc443a4989dd76a37cdd806
+      internalID: 2042537988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Death_04
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 320
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5, y: 0.125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b17de1e3573351e4d98c561017e9f6f6
+      internalID: -861192766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d363c7c44f01afd479fce1e633ea0f13
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Attack_01: -737179550
+      Attack_02: -820053265
+      Attack_03: 2110842453
+      Attack_04: -792176265
+      Death_01: 1684161355
+      Death_02: 1568221830
+      Death_03: 2042537988
+      Death_04: -861192766
+      Hurt_01: -749563303
+      Hurt_02: -1564480071
+      Hurt_03: 747516578
+      Hurt_04: -898593948
+      Idle_01: -661894774
+      Idle_02: 1942727357
+      Idle_03: -1161085764
+      Idle_04: -1747052215
+      Move_01: 773108515
+      Move_02: 2018771183
+      Move_03: -907114488
+      Move_04: 1917730257
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

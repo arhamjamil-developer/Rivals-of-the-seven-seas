@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad3191efb306ee5498e6d0bd58dcfe78, type: 3}
+  m_Name: The Gullet
+  m_EditorClassIdentifier: Assembly-CSharp::Rivals.Characters.PirateUnitProfile
+  displayName: The Gullet
+  faction: 1
+  signatureName: Deep Breath
+  signatureDescription: Send a surge over an outer lane and strand units caught on
+    it.
+  portrait: {fileID: 21300000, guid: ad4ebc54bbbad7b4aababc84b96b7937, type: 3}
+  unitPrefab: {fileID: 914641350964425835, guid: c9e785f3d4898af49836d72a1e00bf5d, type: 3}

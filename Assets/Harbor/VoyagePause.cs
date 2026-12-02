@@ -1,0 +1,77 @@
+using Rivals.Battlefield;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace Rivals.Harbor
+{
+    public sealed class VoyagePause : MonoBehaviour
+    {
+        [SerializeField] private PirateMatch match;
+        [SerializeField] private VoyageAudio audio;
+        [SerializeField] private GameObject panel;
+        [SerializeField] private Button open, resume, returnHome, finishedHome;
+        [SerializeField] private RectTransform continueButton;
+
+        private float beforePause = 1;
+        private bool paused, loading;
+
+        private void Start()
+        {
+            open.onClick.AddListener(Pause);
+            resume.onClick.AddListener(Resume);
+            returnHome.onClick.AddListener(Return);
+            finishedHome.onClick.AddListener(Return);
+        }
+
+        private void Update()
+        {
+            var run = match.Run;
+            if (run == null) return;
+            open.interactable = !paused && run.Phase == DefensePhase.Playing;
+            bool showHarbor = run.Phase == DefensePhase.Ready || run.Phase == DefensePhase.Lost || run.Phase == DefensePhase.Won &&
+                run.Mission.Index + 1 < VoyageCampaign.Count;
+            if (finishedHome.gameObject.activeSelf == showHarbor) return;
+            finishedHome.gameObject.SetActive(showHarbor);
+            if (showHarbor) HarborMenu.Place(continueButton, .08f, .07f, .475f, .27f);
+            else HarborMenu.Place(continueButton, .19f, .07f, .81f, .27f);
+        }
+
+        private void Pause()
+        {
+            if (paused || match.Run?.Phase != DefensePhase.Playing) return;
+            audio.Click();
+            beforePause = Time.timeScale;
+            Time.timeScale = 0;
+            audio.Duck(true);
+            paused = true;
+            panel.SetActive(true);
+        }
+
+        private void Resume()
+        {
+            if (!paused) return;
+            audio.Click();
+            Time.timeScale = beforePause;
+            audio.Duck(false);
+            paused = false;
+            panel.SetActive(false);
+        }
+
+        private void Return()
+        {
+            if (loading) return;
+            loading = true;
+            Time.timeScale = 1;
+            paused = false;
+            VoyageSettings.Save();
+            match.RecordProgress();
+            SceneManager.LoadSceneAsync(HarborMenu.HarborScene);
+        }
+
+        private void OnDestroy()
+        {
+            if (paused) Time.timeScale = beforePause;
+        }
+    }
+}

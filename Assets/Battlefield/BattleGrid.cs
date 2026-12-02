@@ -1,0 +1,144 @@
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace Rivals.Battlefield
+{
+    [ExecuteAlways]
+    [DisallowMultipleComponent]
+    public sealed class BattleGrid : MonoBehaviour
+    {
+        public const int Columns = 4;
+        public const int Rows = 8;
+
+        // The shader leaves five percent padding on each side of its visible grid.
+        private const float SurfacePadding = 1.10f;
+        private const float BoardAspect = 0.72f;
+
+        [SerializeField] private Camera viewCamera;
+        [SerializeField] private Transform gridSurface;
+        [SerializeField] private Transform[] cellAnchors = new Transform[Columns * Rows];
+        [SerializeField] private bool reserveLandscapeDeck;
+
+        private Vector2 laidOutSize;
+
+        public Vector2 CellSize => new Vector2(laidOutSize.x / Columns, laidOutSize.y / Rows);
+
+        public bool TryGetCell(Vector3 worldPosition, out Vector2Int cell)
+        {
+            cell = default;
+            if (laidOutSize.x <= 0 || laidOutSize.y <= 0) return false;
+            Vector3 local = transform.InverseTransformPoint(worldPosition);
+            float u = local.x / laidOutSize.x + .5f;
+            float v = .5f - local.y / laidOutSize.y;
+            if (u < 0 || u >= 1 || v < 0 || v >= 1) return false;
+            cell = new Vector2Int((int)(u * Columns), (int)(v * Rows));
+            return true;
+        }
+
+        private void OnEnable()
+        {
+            laidOutSize = Vector2.zero;
+            RenderPipelineManager.beginCameraRendering += OnCameraRendering;
+            RefreshLayout();
+        }
+
+        private void OnDisable()
+        {
+            RenderPipelineManager.beginCameraRendering -= OnCameraRendering;
+        }
+
+        private void OnCameraRendering(ScriptableRenderContext context, Camera camera)
+        {
+            if (camera == viewCamera)
+                RefreshLayout();
+        }
+
+        // Columns run left to right. Row zero is the far (top) edge of the board.
+        public Transform GetCellAnchor(int column, int row)
+        {
+            if ((uint)column >= Columns || (uint)row >= Rows)
+                return null;
+
+            int index = row * Columns + column;
+            return index < cellAnchors.Length ? cellAnchors[index] : null;
+        }
+
+        public void RefreshLayout()
+        {
+            if (viewCamera == null || gridSurface == null)
+                return;
+
+            var target = viewCamera.targetTexture;
+            Rect viewport = target == null ? viewCamera.pixelRect : new Rect(0, 0, target.width, target.height);
+            if (viewport.width <= 0 || viewport.height <= 0)
+                return;
+
+            Rect usable = viewport;
+            if (target == null)
+            {
+                Rect safeArea = UnityEngine.Device.Screen.safeArea;
+                Rect intersection = Rect.MinMaxRect(
+                    Mathf.Max(viewport.xMin, safeArea.xMin), Mathf.Max(viewport.yMin, safeArea.yMin),
+                    Mathf.Min(viewport.xMax, safeArea.xMax), Mathf.Min(viewport.yMax, safeArea.yMax));
+                if (intersection.width > 0 && intersection.height > 0)
+                    usable = intersection;
+            }
+
+            if (reserveLandscapeDeck && usable.width > usable.height)
+            {
+                float bottom = usable.height * .275f;
+                usable.yMin += bottom;
+                usable.yMax -= bottom * .10f;
+            }
+
+            Rect board = FitInSafeArea(usable);
+            Transform cameraTransform = viewCamera.transform;
+            float depth = Vector3.Dot(transform.position - cameraTransform.position, cameraTransform.forward);
+            Vector3 bottomLeft = viewCamera.ViewportToWorldPoint(new Vector3(
+                (board.xMin - viewport.xMin) / viewport.width, (board.yMin - viewport.yMin) / viewport.height, depth));
+            Vector3 topRight = viewCamera.ViewportToWorldPoint(new Vector3(
+                (board.xMax - viewport.xMin) / viewport.width, (board.yMax - viewport.yMin) / viewport.height, depth));
+
+            Vector3 center = (topRight + bottomLeft) * 0.5f;
+            if (transform.position != center || transform.rotation != cameraTransform.rotation)
+                transform.SetPositionAndRotation(center, cameraTransform.rotation);
+
+            Vector3 diagonal = topRight - bottomLeft;
+            var size = new Vector2(Vector3.Dot(diagonal, cameraTransform.right), Vector3.Dot(diagonal, cameraTransform.up));
+            if (size == laidOutSize)
+                return;
+
+            gridSurface.localScale = new Vector3(size.x * SurfacePadding, size.y * SurfacePadding, 1);
+            for (int row = 0; row < Rows; row++)
+            {
+                for (int column = 0; column < Columns; column++)
+                {
+                    var anchor = GetCellAnchor(column, row);
+                    if (anchor != null)
+                    {
+                        anchor.localPosition = new Vector3(
+                            size.x * ((column + 0.5f) / Columns - 0.5f),
+                            size.y * (0.5f - (row + 0.5f) / Rows), 0);
+                    }
+                }
+            }
+            laidOutSize = size;
+        }
+
+        public static Rect FitInSafeArea(Rect safeArea)
+        {
+            if (safeArea.width <= 0 || safeArea.height <= 0)
+                return Rect.zero;
+
+            float aspect = safeArea.width / safeArea.height;
+            bool landscape = aspect > 1;
+            float tabletBlend = Mathf.InverseLerp(0.56f, 0.75f, aspect);
+            float heightFraction = landscape ? 0.79f : Mathf.Lerp(0.50f, 0.55f, tabletBlend);
+            float centerFraction = landscape ? 0.52f : 0.60f;
+            float height = Mathf.Min(safeArea.height * heightFraction, safeArea.width * 0.76f / BoardAspect);
+            float width = height * BoardAspect;
+            return new Rect(safeArea.center.x - width * 0.5f,
+                safeArea.yMin + safeArea.height * centerFraction - height * 0.5f, width, height);
+        }
+    }
+}
