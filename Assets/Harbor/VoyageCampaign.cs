@@ -57,6 +57,8 @@ namespace Rivals.Harbor
     {
         public const int MissionsPerSea = 3;
         private static int selected = -1;
+        private static bool practice;
+        private static bool showBriefing = true;
 
         public static readonly VoyageSea[] Seas =
         {
@@ -64,10 +66,10 @@ namespace Rivals.Harbor
                 new Color32(70, 201, 190, 255), 1f, 2.3f, .85f,
                 new[] {"Sound the Reef", "Wreckers at Dawn", "Break the Raiding Fleet"},
                 BattleAbility.Keg, BattleAbility.Graft, BattleAbility.Tax),
-            new("Corsair Strait", "Broadside crews punish adjacent lanes. Leave room between defenders.",
+            new("Corsair Strait", "Redcoat skeletons and broadside crews hold the Strait. Leave room between defenders.",
                 new Color32(229, 166, 91, 255), .98f, 2.14f, 1.18f,
                 new[] {"The Narrow Crossing", "Cannons on the Cliffs", "Vale’s Blockade"},
-                BattleAbility.Tax, BattleAbility.Keg, BattleAbility.Broadside, BattleAbility.Hull),
+                BattleAbility.Cutlass, BattleAbility.Tax, BattleAbility.Volley, BattleAbility.Keg, BattleAbility.Broadside, BattleAbility.Hull),
             new("Drowned Sound", "Bell Divers raise fallen raiders. Focus fire before the dead return.",
                 new Color32(144, 135, 205, 255), .98f, 2.2f, .62f,
                 new[] {"Bells in the Fog", "Keep the Dead Down", "The Wraith’s Toll"},
@@ -101,7 +103,25 @@ namespace Rivals.Harbor
                 .25f - 2 * padding, .5f - 2 * padding);
         }
 
-        public static void Select(VoyageMission mission) => selected = mission?.Index ?? -1;
+        public static void Select(VoyageMission mission, bool briefing = true)
+        {
+            selected = mission?.Index ?? -1;
+            practice = false;
+            showBriefing = briefing;
+        }
+
+        internal static void SelectPractice()
+        {
+            Select(null);
+            practice = true;
+        }
+
+        internal static bool TakePractice()
+        {
+            bool value = practice;
+            practice = false;
+            return value;
+        }
 
         internal static VoyageMission TakeSelection()
         {
@@ -110,7 +130,14 @@ namespace Rivals.Harbor
             return mission;
         }
 
+        internal static bool TakeBriefing()
+        {
+            bool value = showBriefing;
+            showBriefing = true;
+            return value;
+        }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void Reset() => selected = -1;
+        private static void Reset() => Select(null);
     }
 }

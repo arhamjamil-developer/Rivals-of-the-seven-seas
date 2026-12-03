@@ -15,6 +15,7 @@ MonoBehaviour:
   displayName: Keelchain Wraith
   faction: 1
   signatureName: Shared Sentence
-  signatureDescription: Bind two crew members with a chain that punishes movement.
+  signatureDescription: Interrupts attacks and briefly delays any pirate who survives
+    its chain strike.
   portrait: {fileID: 21300000, guid: 3341576f92a83f64cbfa85f7118255ec, type: 3}
   unitPrefab: {fileID: 8739484359760493590, guid: 56b11f18f3c04004dbc92298b9b8cca6, type: 3}

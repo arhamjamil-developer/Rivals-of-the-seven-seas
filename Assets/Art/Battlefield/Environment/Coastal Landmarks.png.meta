@@ -1,0 +1,2184 @@
+fileFormatVersion: 2
+guid: 42e3f78603bba8f4e9a003381f453c1e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3008977065107313160
+    second: Coastal Landmarks_0
+  - first:
+      213: 6971765236394827971
+    second: Coastal Landmarks_1
+  - first:
+      213: -3638130639839677600
+    second: Coastal Landmarks_2
+  - first:
+      213: -2474206281699814846
+    second: Coastal Landmarks_3
+  - first:
+      213: -8912443912841628240
+    second: Coastal Landmarks_4
+  - first:
+      213: -1143743573508466980
+    second: Coastal Landmarks_5
+  - first:
+      213: 6429201408337003088
+    second: Coastal Landmarks_6
+  - first:
+      213: -5321627839868067821
+    second: Coastal Landmarks_7
+  - first:
+      213: 471366069061509655
+    second: Coastal Landmarks_8
+  - first:
+      213: 3730553129864842197
+    second: Coastal Landmarks_9
+  - first:
+      213: 6020815557544576425
+    second: Coastal Landmarks_10
+  - first:
+      213: 4848670906869507858
+    second: Coastal Landmarks_11
+  - first:
+      213: -7212146593192698774
+    second: Coastal Landmarks_12
+  - first:
+      213: -1834144940559482747
+    second: Coastal Landmarks_13
+  - first:
+      213: -3375553579443519379
+    second: Coastal Landmarks_14
+  - first:
+      213: 5403701427552933120
+    second: Coastal Landmarks_15
+  - first:
+      213: 1587769592360770465
+    second: Coastal Landmarks_16
+  - first:
+      213: -6738399517776171253
+    second: Coastal Landmarks_17
+  - first:
+      213: 922577154474503767
+    second: Coastal Landmarks_18
+  - first:
+      213: -4382280087295871550
+    second: Coastal Landmarks_19
+  - first:
+      213: 6125038277577755942
+    second: Coastal Landmarks_20
+  - first:
+      213: -4825158057955733966
+    second: Coastal Landmarks_21
+  - first:
+      213: 4951938711384794388
+    second: Coastal Landmarks_22
+  - first:
+      213: -3758550065490169548
+    second: Coastal Landmarks_23
+  - first:
+      213: -8851333245556100394
+    second: Coastal Landmarks_24
+  - first:
+      213: -7892745299406026357
+    second: Coastal Landmarks_25
+  - first:
+      213: -1390062224733447602
+    second: Coastal Landmarks_26
+  - first:
+      213: -1155655360217962321
+    second: Coastal Landmarks_27
+  - first:
+      213: -8059023490203738108
+    second: Coastal Landmarks_28
+  - first:
+      213: -3164274015254669015
+    second: Coastal Landmarks_29
+  - first:
+      213: 438283371776035830
+    second: Coastal Landmarks_30
+  - first:
+      213: 8560844689738569098
+    second: Coastal Landmarks_31
+  - first:
+      213: -4950011360771572440
+    second: Coastal Landmarks_32
+  - first:
+      213: -3621787496596482647
+    second: Coastal Landmarks_33
+  - first:
+      213: -2794501606872793209
+    second: Coastal Landmarks_34
+  - first:
+      213: 704318745992686976
+    second: Coastal Landmarks_35
+  - first:
+      213: -3919667135010620195
+    second: Coastal Landmarks_36
+  - first:
+      213: 2222132143659238561
+    second: Coastal Landmarks_37
+  - first:
+      213: 1450949866643655309
+    second: Coastal Landmarks_38
+  - first:
+      213: -3754465449807145199
+    second: Coastal Landmarks_39
+  - first:
+      213: -6705925436493942882
+    second: Coastal Landmarks_40
+  - first:
+      213: 4940428150874782296
+    second: Coastal Landmarks_41
+  - first:
+      213: -4381566887563776201
+    second: Coastal Landmarks_42
+  - first:
+      213: 5577397048838824952
+    second: Coastal Landmarks_43
+  - first:
+      213: -7272073209981570069
+    second: Coastal Landmarks_44
+  - first:
+      213: -7155374373783797360
+    second: Coastal Landmarks_45
+  - first:
+      213: 6069174620142364099
+    second: Coastal Landmarks_46
+  - first:
+      213: -6563623458671884849
+    second: Coastal Landmarks_47
+  - first:
+      213: -8797430208553075887
+    second: Coastal Landmarks_48
+  - first:
+      213: -3208653524048378409
+    second: Coastal Landmarks_49
+  - first:
+      213: 7367323584639208003
+    second: Coastal Landmarks_50
+  - first:
+      213: 8061167423838128910
+    second: Coastal Landmarks_51
+  - first:
+      213: -1095081386256075766
+    second: Coastal Landmarks_52
+  - first:
+      213: -6309529319977672082
+    second: Coastal Landmarks_53
+  - first:
+      213: -2105544005911676178
+    second: Coastal Landmarks_54
+  - first:
+      213: 3911604981302958208
+    second: Coastal Landmarks_55
+  - first:
+      213: -1656820872064151678
+    second: Coastal Landmarks_56
+  - first:
+      213: 4015227635005027875
+    second: Coastal Landmarks_57
+  - first:
+      213: -7384199255412156510
+    second: Coastal Landmarks_58
+  - first:
+      213: -2385720570808924703
+    second: Coastal Landmarks_59
+  - first:
+      213: -4663252177867197845
+    second: Coastal Landmarks_60
+  - first:
+      213: 2935947966819196503
+    second: Coastal Landmarks_61
+  - first:
+      213: -6105636634236539981
+    second: Coastal Landmarks_62
+  - first:
+      213: 3692616372517445848
+    second: Coastal Landmarks_63
+  - first:
+      213: -7142039089388149097
+    second: Coastal Landmarks_64
+  - first:
+      213: -5098442060765964289
+    second: Coastal Landmarks_65
+  - first:
+      213: 3991921854995506844
+    second: Coastal Landmarks_66
+  - first:
+      213: 6454969304946479097
+    second: Coastal Landmarks_67
+  - first:
+      213: -2279532500229863437
+    second: Coastal Landmarks_68
+  - first:
+      213: 5079465376992539491
+    second: Coastal Landmarks_69
+  - first:
+      213: 4427743984290445746
+    second: Coastal Landmarks_70
+  - first:
+      213: 6738634129779376902
+    second: Coastal Landmarks_71
+  - first:
+      213: 7357781951314768937
+    second: Coastal Landmarks_72
+  - first:
+      213: -2686188673015669679
+    second: Coastal Landmarks_73
+  - first:
+      213: -7107537417523988061
+    second: Coastal Landmarks_74
+  - first:
+      213: -3902258241736126280
+    second: Coastal Landmarks_75
+  - first:
+      213: 9179875721577124692
+    second: Coastal Landmarks_76
+  - first:
+      213: 1674291375695654443
+    second: Coastal Landmarks_77
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Coastal Landmarks_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 628
+        width: 632
+        height: 608
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fd2bf03d47fd36d0800000000000000
+      internalID: -3008977065107313160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_1
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 1189
+        width: 73
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c02bb46b8fa0c060800000000000000
+      internalID: 6971765236394827971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_2
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 1211
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06334ed6573c28dc0800000000000000
+      internalID: -3638130639839677600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_3
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 1223
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2421e36ee7ad9add0800000000000000
+      internalID: -2474206281699814846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_4
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 1219
+        width: 22
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b57b7e3b73a05480800000000000000
+      internalID: -8912443912841628240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_5
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 517
+        width: 618
+        height: 725
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd654ea974b9020f0800000000000000
+      internalID: -1143743573508466980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_6
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 1206
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0524e551e9c193950800000000000000
+      internalID: 6429201408337003088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_7
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 1079
+        width: 136
+        height: 140
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 310a5d1cca7c526b0800000000000000
+      internalID: -5321627839868067821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_8
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 1189
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 712659141f0aa8600800000000000000
+      internalID: 471366069061509655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_9
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 1175
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dbc0596e4695c330800000000000000
+      internalID: 3730553129864842197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_10
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 1175
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a5079599db3e8350800000000000000
+      internalID: 6020815557544576425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_11
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 1052
+        width: 19
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2176abc1080f94340800000000000000
+      internalID: 4848670906869507858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_12
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 658
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6c94b492ee49eb90800000000000000
+      internalID: -7212146593192698774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_13
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 670
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5804f5fe4eecb86e0800000000000000
+      internalID: -1834144940559482747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_14
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 662
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6088f867ef9721d0800000000000000
+      internalID: -3375553579443519379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_15
+      rect:
+        serializedVersion: 2
+        x: 735
+        y: 652
+        width: 20
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 005509d71ddcdfa40800000000000000
+      internalID: 5403701427552933120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_16
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 660
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ab94d92804e80610800000000000000
+      internalID: 1587769592360770465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_17
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 649
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0fa94417556c72a0800000000000000
+      internalID: -6738399517776171253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_18
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 653
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75ee752b807adcc00800000000000000
+      internalID: 922577154474503767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_19
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 656
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c5367a9a730f23c0800000000000000
+      internalID: -4382280087295871550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_20
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 624
+        width: 11
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62d41b29cd1800550800000000000000
+      internalID: 6125038277577755942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_21
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 654
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23e4f62af48990db0800000000000000
+      internalID: -4825158057955733966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_22
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 648
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 415a8918502d8b440800000000000000
+      internalID: 4951938711384794388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_23
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 630
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 431ffeb01a2f6dbc0800000000000000
+      internalID: -3758550065490169548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_24
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 598
+        width: 41
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d2f50e3f4fb92580800000000000000
+      internalID: -8851333245556100394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_25
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 642
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b89054eb7f5577290800000000000000
+      internalID: -7892745299406026357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_26
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 642
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4ad21f75c185bce0800000000000000
+      internalID: -1390062224733447602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_27
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 638
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa8ae63a29946ffe0800000000000000
+      internalID: -1155655360217962321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_28
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 626
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 400a0ed85d8982090800000000000000
+      internalID: -8059023490203738108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_29
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 631
+        height: 631
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9291fb45c8d3614d0800000000000000
+      internalID: -3164274015254669015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 553
+        width: 19
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fbcbad8768151600800000000000000
+      internalID: 438283371776035830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_31
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 606
+        width: 13
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a85182553ea3ec670800000000000000
+      internalID: 8560844689738569098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_32
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 584
+        width: 33
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82dff07c4e60e4bb0800000000000000
+      internalID: -4950011360771572440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_33
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 621
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a55a6df573dcbdc0800000000000000
+      internalID: -3621787496596482647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_34
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 586
+        width: 61
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78fb61e289fe739d0800000000000000
+      internalID: -2794501606872793209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_35
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 623
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08dea87fa2e36c900800000000000000
+      internalID: 704318745992686976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_36
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 618
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddc3beb028b8a99c0800000000000000
+      internalID: -3919667135010620195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_37
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 612
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a449ca496996de10800000000000000
+      internalID: 2222132143659238561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_38
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 610
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8a023c573fc22410800000000000000
+      internalID: 1450949866643655309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_39
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 562
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11794ceb09575ebc0800000000000000
+      internalID: -3754465449807145199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_40
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 576
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9fa5835854cfe2a0800000000000000
+      internalID: -6705925436493942882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_41
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 572
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85a3b3b4a3def8440800000000000000
+      internalID: 4940428150874782296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_42
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 554
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73fa52b512c8133c0800000000000000
+      internalID: -4381566887563776201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_43
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 505
+        width: 61
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f3a95bc015e66d40800000000000000
+      internalID: 5577397048838824952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_44
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 513
+        width: 16
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be3f962d1f7641b90800000000000000
+      internalID: -7272073209981570069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_45
+      rect:
+        serializedVersion: 2
+        x: 963
+        y: 505
+        width: 73
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0910fa7fae003bc90800000000000000
+      internalID: -7155374373783797360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_46
+      rect:
+        serializedVersion: 2
+        x: 1137
+        y: 530
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c5e661492a0a3450800000000000000
+      internalID: 6069174620142364099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_47
+      rect:
+        serializedVersion: 2
+        x: 1145
+        y: 537
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc5017a6d3359e4a0800000000000000
+      internalID: -6563623458671884849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_48
+      rect:
+        serializedVersion: 2
+        x: 1145
+        y: 528
+        width: 8
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15b37ea06df39e580800000000000000
+      internalID: -8797430208553075887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_49
+      rect:
+        serializedVersion: 2
+        x: 615
+        y: 0
+        width: 636
+        height: 521
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d58acbbe929873d0800000000000000
+      internalID: -3208653524048378409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_50
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 517
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34a07c734cdfd3660800000000000000
+      internalID: 7367323584639208003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_51
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 495
+        width: 38
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0b82d4ef050fdf60800000000000000
+      internalID: 8061167423838128910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_52
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 506
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a04701cf74d7dc0f0800000000000000
+      internalID: -1095081386256075766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_53
+      rect:
+        serializedVersion: 2
+        x: 1027
+        y: 449
+        width: 81
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e62a1d6438c0078a0800000000000000
+      internalID: -6309529319977672082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_54
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 499
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eea7eacd1ea97c2e0800000000000000
+      internalID: -2105544005911676178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_55
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 359
+        width: 59
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08816348100d84630800000000000000
+      internalID: 3911604981302958208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 343
+        width: 5
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28fc920f13ac109e0800000000000000
+      internalID: -1656820872064151678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_57
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 339
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3267ecca244f8b730800000000000000
+      internalID: 4015227635005027875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_58
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 343
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a7547e76ed068990800000000000000
+      internalID: -7384199255412156510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_59
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 310
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e5879be7c734eed0800000000000000
+      internalID: -2385720570808924703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_60
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 309
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b62b828e9dcc84fb0800000000000000
+      internalID: -4663252177867197845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_61
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 69
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75ed949de159eb820800000000000000
+      internalID: 2935947966819196503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_62
+      rect:
+        serializedVersion: 2
+        x: 699
+        y: 51
+        width: 46
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bb28b884db644ba0800000000000000
+      internalID: -6105636634236539981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_63
+      rect:
+        serializedVersion: 2
+        x: 1075
+        y: 51
+        width: 49
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d0a1b7c60fce3330800000000000000
+      internalID: 3692616372517445848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_64
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 38
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 796a011d94162ec90800000000000000
+      internalID: -7142039089388149097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_65
+      rect:
+        serializedVersion: 2
+        x: 1033
+        y: 21
+        width: 15
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff7522c55f1be39b0800000000000000
+      internalID: -5098442060765964289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_66
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 43
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c96202ae6c7266730800000000000000
+      internalID: 3991921854995506844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_67
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 43
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ff82690268a49950800000000000000
+      internalID: 6454969304946479097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_68
+      rect:
+        serializedVersion: 2
+        x: 1115
+        y: 35
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f747ddb4497d50e0800000000000000
+      internalID: -2279532500229863437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_69
+      rect:
+        serializedVersion: 2
+        x: 1130
+        y: 33
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 363398429d2ed7640800000000000000
+      internalID: 5079465376992539491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_70
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 45
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b9310cc1b1827d30800000000000000
+      internalID: 4427743984290445746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_71
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 23
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 603c2d8c900748d50800000000000000
+      internalID: 6738634129779376902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_72
+      rect:
+        serializedVersion: 2
+        x: 1127
+        y: 23
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 924b5e693b71c1660800000000000000
+      internalID: 7357781951314768937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_73
+      rect:
+        serializedVersion: 2
+        x: 1158
+        y: 33
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15c193942adb8bad0800000000000000
+      internalID: -2686188673015669679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_74
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 14
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a97fa84064fc5d90800000000000000
+      internalID: -7107537417523988061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_75
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 15
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b05a7fddc468d9c0800000000000000
+      internalID: -3902258241736126280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_76
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 0
+        width: 15
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45356dae458756f70800000000000000
+      internalID: 9179875721577124692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Coastal Landmarks_77
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 13
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2ee6daa2274c3710800000000000000
+      internalID: 1674291375695654443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Coastal Landmarks_0: -3008977065107313160
+      Coastal Landmarks_1: 6971765236394827971
+      Coastal Landmarks_10: 6020815557544576425
+      Coastal Landmarks_11: 4848670906869507858
+      Coastal Landmarks_12: -7212146593192698774
+      Coastal Landmarks_13: -1834144940559482747
+      Coastal Landmarks_14: -3375553579443519379
+      Coastal Landmarks_15: 5403701427552933120
+      Coastal Landmarks_16: 1587769592360770465
+      Coastal Landmarks_17: -6738399517776171253
+      Coastal Landmarks_18: 922577154474503767
+      Coastal Landmarks_19: -4382280087295871550
+      Coastal Landmarks_2: -3638130639839677600
+      Coastal Landmarks_20: 6125038277577755942
+      Coastal Landmarks_21: -4825158057955733966
+      Coastal Landmarks_22: 4951938711384794388
+      Coastal Landmarks_23: -3758550065490169548
+      Coastal Landmarks_24: -8851333245556100394
+      Coastal Landmarks_25: -7892745299406026357
+      Coastal Landmarks_26: -1390062224733447602
+      Coastal Landmarks_27: -1155655360217962321
+      Coastal Landmarks_28: -8059023490203738108
+      Coastal Landmarks_29: -3164274015254669015
+      Coastal Landmarks_3: -2474206281699814846
+      Coastal Landmarks_30: 438283371776035830
+      Coastal Landmarks_31: 8560844689738569098
+      Coastal Landmarks_32: -4950011360771572440
+      Coastal Landmarks_33: -3621787496596482647
+      Coastal Landmarks_34: -2794501606872793209
+      Coastal Landmarks_35: 704318745992686976
+      Coastal Landmarks_36: -3919667135010620195
+      Coastal Landmarks_37: 2222132143659238561
+      Coastal Landmarks_38: 1450949866643655309
+      Coastal Landmarks_39: -3754465449807145199
+      Coastal Landmarks_4: -8912443912841628240
+      Coastal Landmarks_40: -6705925436493942882
+      Coastal Landmarks_41: 4940428150874782296
+      Coastal Landmarks_42: -4381566887563776201
+      Coastal Landmarks_43: 5577397048838824952
+      Coastal Landmarks_44: -7272073209981570069
+      Coastal Landmarks_45: -7155374373783797360
+      Coastal Landmarks_46: 6069174620142364099
+      Coastal Landmarks_47: -6563623458671884849
+      Coastal Landmarks_48: -8797430208553075887
+      Coastal Landmarks_49: -3208653524048378409
+      Coastal Landmarks_5: -1143743573508466980
+      Coastal Landmarks_50: 7367323584639208003
+      Coastal Landmarks_51: 8061167423838128910
+      Coastal Landmarks_52: -1095081386256075766
+      Coastal Landmarks_53: -6309529319977672082
+      Coastal Landmarks_54: -2105544005911676178
+      Coastal Landmarks_55: 3911604981302958208
+      Coastal Landmarks_56: -1656820872064151678
+      Coastal Landmarks_57: 4015227635005027875
+      Coastal Landmarks_58: -7384199255412156510
+      Coastal Landmarks_59: -2385720570808924703
+      Coastal Landmarks_6: 6429201408337003088
+      Coastal Landmarks_60: -4663252177867197845
+      Coastal Landmarks_61: 2935947966819196503
+      Coastal Landmarks_62: -6105636634236539981
+      Coastal Landmarks_63: 3692616372517445848
+      Coastal Landmarks_64: -7142039089388149097
+      Coastal Landmarks_65: -5098442060765964289
+      Coastal Landmarks_66: 3991921854995506844
+      Coastal Landmarks_67: 6454969304946479097
+      Coastal Landmarks_68: -2279532500229863437
+      Coastal Landmarks_69: 5079465376992539491
+      Coastal Landmarks_7: -5321627839868067821
+      Coastal Landmarks_70: 4427743984290445746
+      Coastal Landmarks_71: 6738634129779376902
+      Coastal Landmarks_72: 7357781951314768937
+      Coastal Landmarks_73: -2686188673015669679
+      Coastal Landmarks_74: -7107537417523988061
+      Coastal Landmarks_75: -3902258241736126280
+      Coastal Landmarks_76: 9179875721577124692
+      Coastal Landmarks_77: 1674291375695654443
+      Coastal Landmarks_8: 471366069061509655
+      Coastal Landmarks_9: 3730553129864842197
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

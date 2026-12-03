@@ -15,6 +15,7 @@ MonoBehaviour:
   displayName: Mara Quell
   faction: 0
   signatureName: Mutiny Call
-  signatureDescription: Order a nearby ally to make an immediate basic attack.
+  signatureDescription: Captain. Mara hits harder when another crew member is within
+    two tiles. Place her near an ally.
   portrait: {fileID: 21300000, guid: b3333ab947df6d042b0f04468a8f568e, type: 3}
   unitPrefab: {fileID: 6180452124677327179, guid: ef7e276e8b1b66e46b6e81ee7ec1c3d6, type: 3}

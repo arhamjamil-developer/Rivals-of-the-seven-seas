@@ -3,17 +3,45 @@ using UnityEngine.EventSystems;
 
 namespace Rivals.Battlefield
 {
-    public sealed class BattleBoardInput : MonoBehaviour, IPointerClickHandler
+    public sealed class BattleBoardInput : MonoBehaviour, IPointerClickHandler, IBeginDragHandler, IDragHandler, IEndDragHandler
     {
         [SerializeField] private PirateMatch match;
         [SerializeField] private BattleGrid grid;
         [SerializeField] private Camera boardCamera;
+        private int? lookingPointer;
+
+        internal void CenterView()
+        {
+            lookingPointer = null;
+            grid.CenterView();
+        }
 
         public void OnPointerClick(PointerEventData eventData)
         {
             if (eventData.button != PointerEventData.InputButton.Left) return;
             if (TryGetCell(eventData.position, out var cell)) match.TapCell(cell);
         }
+
+        public void OnBeginDrag(PointerEventData eventData)
+        {
+            if (eventData.button != PointerEventData.InputButton.Left || lookingPointer.HasValue || !match.CanLookAround) return;
+            lookingPointer = eventData.pointerId;
+            eventData.eligibleForClick = false;
+        }
+
+        public void OnDrag(PointerEventData eventData)
+        {
+            if (lookingPointer != eventData.pointerId) return;
+            if (match.CanLookAround) grid.PanView(eventData.delta);
+            else lookingPointer = null;
+        }
+
+        public void OnEndDrag(PointerEventData eventData)
+        {
+            if (lookingPointer == eventData.pointerId) lookingPointer = null;
+        }
+
+        private void OnDisable() => lookingPointer = null;
 
         internal bool TryGetCell(Vector2 screen, out Vector2Int cell)
         {

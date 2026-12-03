@@ -1,4 +1,5 @@
 using System;
+using Rivals.UI;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,7 +15,7 @@ namespace Rivals.Harbor
             public Button claim;
         }
 
-        [SerializeField] private VoyageAudio audio;
+        [SerializeField] private new VoyageAudio audio;
         [SerializeField] private Text renown;
         [SerializeField] private Entry[] entries;
         private bool initialized;
@@ -26,6 +27,8 @@ namespace Rivals.Harbor
                 for (int i = 0; i < entries.Length; i++)
                 {
                     int index = i;
+                    var row = (RectTransform)entries[i].claim.transform.parent;
+                    if (row.name.StartsWith("Quest ", StringComparison.Ordinal)) RivalsUiTheme.Plate(row);
                     entries[i].claim.onClick.AddListener(() =>
                     {
                         if (!VoyageProgress.Claim(index)) return;
@@ -53,8 +56,11 @@ namespace Rivals.Harbor
                 entry.task.text = quest.Task;
                 entry.count.text = $"{count} / {quest.Goal}";
                 entry.meter.rectTransform.anchorMax = new Vector2(count / (float)quest.Goal, 1);
-                entry.claim.interactable = !claimed && count >= quest.Goal;
+                bool ready = !claimed && count >= quest.Goal;
+                RivalsUiTheme.StyleButton(entry.claim, ready);
+                entry.claim.interactable = ready;
                 entry.action.text = claimed ? "Claimed" : count >= quest.Goal ? "Claim" : $"+{quest.Reward}";
+                entry.action.color = ready ? RivalsUiTheme.Ink : RivalsUiTheme.Pale;
             }
         }
     }

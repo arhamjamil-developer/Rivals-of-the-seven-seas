@@ -6,6 +6,7 @@ Shader "Rivals/Painted Sea"
         [NoScaleOffset] _VoyagePaint ("Seven Seas Artwork", 2D) = "black" {}
         _VoyageRect ("Voyage Artwork Region", Vector) = (0,0,1,1)
         _VoyageStrength ("Voyage Art Strength", Range(0, 1)) = 0
+        _ChartView ("Home View Center and Extents", Vector) = (0,0,0,0)
         _DeepTint ("Deep Water", Color) = (0.027, 0.088, 0.166, 1)
         _CurrentTint ("Turquoise Current", Color) = (0.085, 0.53, 0.66, 1)
         _FoamTint ("Seafoam", Color) = (0.70, 0.92, 0.95, 1)
@@ -49,6 +50,7 @@ Shader "Rivals/Painted Sea"
                 half _EdgeCurrent;
                 float _BoardWidth;
                 float4 _VoyageRect;
+                float4 _ChartView;
                 half _VoyageStrength;
             CBUFFER_END
 
@@ -104,11 +106,19 @@ Shader "Rivals/Painted Sea"
                 color = lerp(color, _FoamTint.rgb, saturate(foam + spray));
                 if (_VoyageStrength > 0.5h)
                 {
-                    float2 frame = saturate(input.view.xy / input.view.w + swell * .006);
+                    float2 frame = input.view.xy / input.view.w;
+                    half blend = 1;
+                    if (_ChartView.z > 0)
+                    {
+                        frame = (sea - _ChartView.xy) / max(_ChartView.zw * 2, 0.1) + 0.5;
+                        float2 distanceFromCenter = abs(frame - 0.5) * 2;
+                        blend = 1 - smoothstep(0.73, 1.07, max(distanceFromCenter.x, distanceFromCenter.y));
+                    }
+                    frame = saturate(frame + swell * .006);
                     half3 regionalWater = SAMPLE_TEXTURE2D(_VoyagePaint, sampler_VoyagePaint,
                         _VoyageRect.xy + frame * _VoyageRect.zw).rgb;
                     half glint = foam * .26h + spray * .22h;
-                    color = lerp(regionalWater * .79h, _FoamTint.rgb, glint);
+                    color = lerp(color, lerp(regionalWater * .79h, _FoamTint.rgb, glint), blend);
                 }
                 return half4(color, 1.0h);
             }

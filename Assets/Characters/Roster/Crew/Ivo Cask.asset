@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Ivo Cask
   faction: 0
   signatureName: Chain Shot
-  signatureDescription: Fire a chain shot down the lane. The impact threatens adjacent
-    enemies.
+  signatureDescription: Gunner. Chain Shot hits down his lane and splashes into neighboring
+    lanes. Aim for groups of raiders.
   portrait: {fileID: 21300000, guid: 2a0e143d3ada25d4db7f7922acbf7b6e, type: 3}
   unitPrefab: {fileID: 5997598546952701589, guid: b82c62e2a4289524894512dfd9fa3ff6, type: 3}

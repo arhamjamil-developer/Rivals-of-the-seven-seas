@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Barrel Runner
   faction: 1
   signatureName: Fuse Blast
-  signatureDescription: Roll a lit keg into the lane and burst it in a cloud of fire
-    and smoke.
+  signatureDescription: Demolition raider. The keg blast hits its target and splashes
+    into neighboring lanes. Spread your crew out.
   portrait: {fileID: 21300000, guid: 5661dd444bdf54742b546e62fbd5cec1, type: 3}
   unitPrefab: {fileID: 3130569039539163752, guid: 5b65b905fe1b6f84ea0460c9637218fe, type: 3}

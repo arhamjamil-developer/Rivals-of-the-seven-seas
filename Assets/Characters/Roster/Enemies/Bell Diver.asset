@@ -15,6 +15,7 @@ MonoBehaviour:
   displayName: Bell Diver
   faction: 1
   signatureName: Wake the Dead
-  signatureDescription: Ring the sunken bell to raise a fallen minion.
+  signatureDescription: Revives one nearby fallen raider at reduced health. Defeat
+    Bell Diver before it can ring the bell.
   portrait: {fileID: 21300000, guid: 8ce4825fac8df83409645b3c543df7f5, type: 3}
   unitPrefab: {fileID: 2916398114576107939, guid: d78fae7ed4bac5b4a91db3aaab7f2dd4, type: 3}

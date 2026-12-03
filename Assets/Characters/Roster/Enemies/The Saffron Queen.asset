@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: The Saffron Queen
   faction: 1
   signatureName: Reef Bloom
-  signatureDescription: Plant coral buds that restore health if the crew lets them
-    bloom.
+  signatureDescription: Heals nearby wounded raiders. Take her out to stop her fleet
+    from recovering.
   portrait: {fileID: 21300000, guid: a3ca9b1484b54754b81f9c1b501bdfce, type: 3}
   unitPrefab: {fileID: 8347411908409978412, guid: 29cd573749c421648b87c5f1f72990d6, type: 3}

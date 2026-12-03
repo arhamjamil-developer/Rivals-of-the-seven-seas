@@ -32,13 +32,14 @@ namespace Rivals.Battlefield
         {
             if (data.button != PointerEventData.InputButton.Left || pointer.HasValue || hud.IsDraggingCard) return;
             Vector2 delta = data.position - data.pressPosition;
-            if (Mathf.Abs(delta.x) >= Mathf.Abs(delta.y))
+            // Favour deploying: an upward swipe up to ~55° off vertical still lifts the card; flatter swipes scroll the deck.
+            if (delta.y <= 0 || Mathf.Abs(delta.x) > delta.y * 1.45f)
             {
                 pointer = data.pointerId;
                 gesture = Gesture.Scroll;
                 deck.OnBeginDrag(data);
             }
-            else if (delta.y > 0 && hud.BeginCardDrag(card, data))
+            else if (hud.BeginCardDrag(card, data))
             {
                 pointer = data.pointerId;
                 gesture = Gesture.Deploy;

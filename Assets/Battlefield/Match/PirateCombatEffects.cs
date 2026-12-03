@@ -141,13 +141,20 @@ namespace Rivals.Battlefield
             if (ability == BattleAbility.Chain)
             {
                 float heading = Heading(from, to);
-                At(Shape.Muzzle, from, Gold, .16f, new Vector2(.76f, .46f), heading, .16f);
-                Spawn(Shape.Chain, from, to, Gold, duration, new Vector2(.9f, .31f), heading, 0, 0);
+                float release = duration * .38f;
+                Spawn(Shape.Muzzle, from, from, Gold, .16f, new Vector2(.76f, .46f), heading, release, .16f);
+                Spawn(Shape.Chain, from, to, Gold, duration - release, new Vector2(.9f, .31f), heading, release, 0);
             }
             else if (ability == BattleAbility.Bell && unit.Cast == DefenseCast.Raise)
             {
                 At(Shape.Sigil, from, Violet, .44f, Vector2.one * .84f, 0, .25f);
                 Spawn(Shape.Sigil, from, to, Violet, duration, Vector2.one * .65f, 0, 0, .32f);
+            }
+            else if (ability == BattleAbility.Volley)
+            {
+                float heading = Heading(from, to);
+                At(Shape.Muzzle, from, Gold, .18f, new Vector2(.7f, .42f), heading, .2f);
+                Spawn(Shape.Shot, from, to, color, duration, new Vector2(.58f, .26f), heading, 0, .05f);
             }
             else if (ability is BattleAbility.Broadside or BattleAbility.Keg)
                 Spawn(Shape.Shot, from, to, color, duration, new Vector2(.86f, .38f), Heading(from, to), 0, .05f);
@@ -189,6 +196,7 @@ namespace Rivals.Battlefield
                     Spawn(Shape.Smoke, to, to + Vector3.up * .14f, new Color32(175, 119, 100, 211), .67f,
                         new Vector2(1.16f, .94f), 0, .20f, .38f);
                     break;
+                case BattleAbility.Cutlass:
                 case BattleAbility.Vault:
                     At(Shape.Slash, to, color, .35f, Vector2.one * 1.16f, angle - 19, .22f);
                     Spawn(Shape.Slash, to, to, Sea, .37f, Vector2.one * 1.06f, angle + 28, .08f, .34f);
@@ -232,6 +240,13 @@ namespace Rivals.Battlefield
             if (crew) At(Shape.Sigil, point, Gold, .53f, Vector2.one * .83f, 0, .32f);
         }
 
+        public void Rally(Vector2Int cell)
+        {
+            var point = Center(cell);
+            At(Shape.Sigil, point, Gold, .62f, Vector2.one * 1.15f, 5, .45f);
+            At(Shape.Foam, point, Sea, .5f, new Vector2(1.48f,.93f), 0, .55f);
+        }
+
         public void Wake(Vector3 world)
         {
             world.z = -.14f;
@@ -243,6 +258,13 @@ namespace Rivals.Battlefield
             var point = Center(cell);
             At(shielded ? Shape.Guard : Shape.Burst, point, shielded ? Sea : Gold, lethal ? .45f : .29f,
                 Vector2.one * (lethal ? 1.06f : .67f), 13, .44f);
+            if (shielded) return;
+            for (int i = -1; i <= 1; i++)
+            {
+                var end = point + new Vector3(i * grid.CellSize.x * .40f, grid.CellSize.y * (.25f + .09f * (1 - Mathf.Abs(i))), 0);
+                Spawn(Shape.Splinter, point, end, i == 0 ? Gold : Coral, .28f, new Vector2(.14f,.066f),
+                    Heading(point, end), .02f * Mathf.Abs(i), -.4f);
+            }
         }
 
         public void Restore(Vector2Int cell)
@@ -363,7 +385,8 @@ namespace Rivals.Battlefield
 
         private static Color ColorFor(BattleAbility ability) => ability switch
         {
-            BattleAbility.Vault => new Color32(255, 233, 183, 255),
+            BattleAbility.Vault or BattleAbility.Cutlass => new Color32(255, 233, 183, 255),
+            BattleAbility.Volley => new Color32(255, 196, 120, 255),
             BattleAbility.Keg or BattleAbility.Broadside => Fire,
             BattleAbility.Surge => Sea,
             BattleAbility.Bind => Haunted,

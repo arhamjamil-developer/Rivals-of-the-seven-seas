@@ -7,9 +7,9 @@ using UnityEngine;
 
 namespace Rivals.Battlefield
 {
-    public enum BattleAbility { Call, Chain, Vault, Guard, Delay, Surge, Broadside, Hull, Bloom, Graft, Bind, Bell, Tax, Keg }
+    public enum BattleAbility { Call, Chain, Vault, Guard, Delay, Surge, Broadside, Hull, Bloom, Graft, Bind, Bell, Tax, Keg, Cutlass, Volley }
     public enum DefensePhase { Ready, Playing, Lost, Won }
-    public enum DefenseEventKind { Spawn, Move, Windup, Attack, Hit, Restore, Death, Breach, Wave, Revive }
+    public enum DefenseEventKind { Spawn, Move, Windup, Attack, Hit, Restore, Death, Breach, Wave, Revive, Rally, Drain, Overtime }
     internal enum DefenseCast { Damage, Heal, Raise }
 
     [Serializable]
@@ -68,11 +68,14 @@ namespace Rivals.Battlefield
         public const int MaxEnergy = 10;
         public const int HomeRow = 4;
         public const float WaveLength = 28f;
+        internal const int CrewRepairEnergy = 4;
+        public const float OvertimeSeconds = 32f;
 
         private static readonly BattleAbility[] EnemyUnlocks =
         {
             BattleAbility.Keg, BattleAbility.Graft, BattleAbility.Tax, BattleAbility.Bind, BattleAbility.Bell,
-            BattleAbility.Bloom, BattleAbility.Surge, BattleAbility.Hull, BattleAbility.Broadside
+            BattleAbility.Bloom, BattleAbility.Surge, BattleAbility.Hull, BattleAbility.Broadside,
+            BattleAbility.Cutlass, BattleAbility.Volley
         };
 
         private readonly BattleUnitSpec[] roster;
@@ -83,7 +86,8 @@ namespace Rivals.Battlefield
         private int spawned;
         private float nextSpawn, nextEnergy;
         private int boostedWave;
-        private bool resupplyChosen;
+        private bool resupplyChosen, overtimeAnnounced;
+        private int lastLane = -1, laneStreak;
 
         public IReadOnlyList<DefenseUnit> Units => units;
         public IReadOnlyList<BattleUnitSpec> CrewCards { get; }
@@ -93,11 +97,21 @@ namespace Rivals.Battlefield
         public int Hull { get; private set; } = MaxHull;
         public int Energy { get; private set; } = 7;
         public int Defeated { get; private set; }
+        public const int RallyGoal = 3;
+        public int RallyProgress { get; private set; }
         public int ThreatsPassed { get; private set; }
         public int Deployments { get; private set; }
         public VoyageMission Mission { get; }
         public bool ResupplyPending => Mission == null && Phase == DefensePhase.Playing && Wave == 3 && !resupplyChosen;
         public int ResupplyRepair => Mathf.Min(3, MaxHull - Hull);
+        internal bool CrewRepairUsed { get; private set; }
+        internal int CrewRepairAmount => Mathf.Min(4, MaxHull - Hull);
+        /// <summary>True once the hold timer has run out but the mission still needs more enemies sunk.</summary>
+        public bool InOvertime => Mission != null && Phase == DefensePhase.Playing && Elapsed >= Mission.Seconds &&
+            Defeated < Mission.Defeats;
+        public float OvertimeRemaining => Mission == null ? 0 : Mathf.Max(0, Mission.Seconds + OvertimeSeconds - Elapsed);
+        internal bool CanCrewRepair => Phase == DefensePhase.Playing && !ResupplyPending && !CrewRepairUsed &&
+            Energy >= CrewRepairEnergy && CrewRepairAmount > 0;
 
         public PirateDefenseRun(BattleUnitSpec[] roster, VoyageMission mission = null)
         {
@@ -135,9 +149,28 @@ namespace Rivals.Battlefield
             return true;
         }
 
-        private float EnergyInterval => (Mission?.Sea.EnergyInterval ?? 2.3f) * (Wave == boostedWave ? .67f : 1f);
+        internal int RepairHull()
+        {
+            if (!CanCrewRepair) return 0;
+            int restored = CrewRepairAmount;
+            Energy -= CrewRepairEnergy;
+            Hull += restored;
+            CrewRepairUsed = true;
+            return restored;
+        }
 
-        public bool InPlay(int card) => units.Exists(unit => unit.Crew && unit.Alive && unit.Spec == CrewCards[card]);
+        private float EnergyInterval => (Mission?.Sea.EnergyInterval ?? 2.3f) * (Wave == boostedWave ? .67f : 1f);
+        internal bool EnergyBoosted => Wave == boostedWave;
+        internal float EnergyRechargeRemaining => Phase == DefensePhase.Playing ? Mathf.Max(0, nextEnergy - Elapsed) : EnergyInterval;
+        internal float EnergyRechargeProgress => 1 - Mathf.Clamp01(EnergyRechargeRemaining / EnergyInterval);
+
+        public bool InPlay(int card)
+        {
+            var spec = CrewCards[card];
+            foreach (var unit in units)
+                if (unit.Crew && unit.Alive && unit.Spec == spec) return true;
+            return false;
+        }
         public float Cooldown(int card) => Mathf.Max(0, redeployAt[card] - Elapsed);
         public bool CardReady(int card) => Phase == DefensePhase.Playing && card >= 0 && card < CrewCards.Count &&
             Energy >= CrewCards[card].energy && !InPlay(card) && Cooldown(card) <= 0;
@@ -194,28 +227,67 @@ namespace Rivals.Battlefield
                     Advance(unit, events);
             }
             units.RemoveAll(unit => !unit.Alive);
-            ResolveMission();
+            ResolveMission(events);
         }
 
-        private void ResolveMission()
+        private void ResolveMission(List<DefenseEvent> events)
         {
             if (Mission == null || Phase != DefensePhase.Playing) return;
             if (Hull < Mission.MinimumHull) Phase = DefensePhase.Lost;
             else if (Elapsed >= Mission.Seconds && Defeated >= Mission.Defeats) Phase = DefensePhase.Won;
-            else if (Elapsed >= Mission.Seconds + 32) Phase = DefensePhase.Lost;
+            else if (Elapsed >= Mission.Seconds + OvertimeSeconds) Phase = DefensePhase.Lost;
+            else if (InOvertime && !overtimeAnnounced)
+            {
+                overtimeAnnounced = true;
+                events.Add(new DefenseEvent(DefenseEventKind.Overtime, null, default, amount: Mission.Defeats - Defeated));
+            }
+        }
+
+        // Picks a spawn lane with some variety, but never sends more than two in a row down the same lane
+        // and leans toward lanes the fleet is not already crowding, so pressure stays spread and readable.
+        private int PickLane()
+        {
+            float total = 0;
+            Span<float> weights = stackalloc float[BattleGrid.Columns];
+            for (int lane = 0; lane < BattleGrid.Columns; lane++)
+            {
+                if (At(new Vector2Int(lane, 0)) != null || lane == lastLane && laneStreak >= 2) continue;
+                int crowd = 0;
+                foreach (var unit in units)
+                    if (!unit.Crew && unit.Alive && unit.Cell.x == lane) crowd++;
+                float weight = 1f / (1 + crowd) * (lane == lastLane ? .6f : 1f);
+                weights[lane] = weight;
+                total += weight;
+            }
+            if (total <= 0) return -1;
+            float roll = UnityEngine.Random.value * total;
+            for (int lane = 0; lane < BattleGrid.Columns; lane++)
+            {
+                if (weights[lane] <= 0) continue;
+                roll -= weights[lane];
+                if (roll <= 0) return lane;
+            }
+            for (int lane = BattleGrid.Columns - 1; lane >= 0; lane--)
+                if (weights[lane] > 0) return lane;
+            return -1;
         }
 
         private bool Spawn(List<DefenseEvent> events)
         {
             if (units.Count(unit => !unit.Crew && unit.Alive) >= Mathf.Min(15, 3 + Wave * 2)) return false;
             bool bellEncounter = Mission?.IsBellEncounter == true && spawned < 2;
-            int firstLane = bellEncounter ? 1 : (spawned + spawned / BattleGrid.Columns) % BattleGrid.Columns;
-            int lanesToTry = bellEncounter ? 1 : BattleGrid.Columns;
+            // The opening spawns stay scripted so the first lanes a new player sees are predictable.
+            bool scripted = bellEncounter || spawned < BattleGrid.Columns;
+            int firstLane = bellEncounter ? 1 : scripted ? spawned % BattleGrid.Columns : PickLane();
+            if (firstLane < 0) return false;
+            int lanesToTry = scripted && !bellEncounter ? BattleGrid.Columns : 1;
             for (int attempt = 0; attempt < lanesToTry; attempt++)
             {
                 int lane = (firstLane + attempt) % BattleGrid.Columns;
                 var start = new Vector2Int(lane, 0);
                 if (At(start) != null) continue;
+                laneStreak = lane == lastLane ? laneStreak + 1 : 1;
+                lastLane = lane;
                 int unlocked = Mathf.Min(EnemyUnlocks.Length, 2 + (Wave - 1) * 2);
                 var fleet = Mission?.Sea.Fleet;
                 var ability = bellEncounter ? (spawned == 0 ? BattleAbility.Keg : BattleAbility.Bell) :
@@ -270,6 +342,7 @@ namespace Rivals.Battlefield
                 int damage = Mathf.Min(Hull, (enemy.Spec.health >= 10 ? 4 : 2) + (Wave - 1) / 4);
                 Hull -= damage;
                 ThreatsPassed++;
+                RallyProgress = 0;
                 RemoveFromTile(enemy);
                 enemy.Health = 0;
                 events.Add(new DefenseEvent(DefenseEventKind.Breach, enemy, enemy.Cell, amount: damage));
@@ -303,7 +376,7 @@ namespace Rivals.Battlefield
 
             float windup = ability switch
             {
-                BattleAbility.Vault => .15f,
+                BattleAbility.Vault or BattleAbility.Volley => .15f,
                 BattleAbility.Chain or BattleAbility.Call or BattleAbility.Guard => .19f,
                 BattleAbility.Keg or BattleAbility.Hull or BattleAbility.Surge or BattleAbility.Broadside => .31f,
                 _ => .24f
@@ -358,7 +431,7 @@ namespace Rivals.Battlefield
                 var helper = units.Find(unit => unit.Crew && unit.Alive && unit != attacker && Distance(unit.Cell, attacker.Cell) <= 2);
                 if (helper != null) power++;
             }
-            if (ability == BattleAbility.Vault) power++;
+            if (ability is BattleAbility.Vault or BattleAbility.Cutlass) power++;
             if (ability == BattleAbility.Guard) attacker.Ward = Mathf.Min(3, attacker.Ward + 2);
             HurtOpponent(victim, attacker, power, events);
             if (SplashRadius(ability) > 0)
@@ -376,7 +449,11 @@ namespace Rivals.Battlefield
                     victim.SupportTarget = null;
                 }
             }
-            if (ability == BattleAbility.Tax) Energy = Mathf.Max(0, Energy - 1);
+            if (ability == BattleAbility.Tax && Energy > 0)
+            {
+                Energy--;
+                events.Add(new DefenseEvent(DefenseEventKind.Drain, attacker, victim.Cell, amount: 1));
+            }
         }
 
         private void HurtOpponent(DefenseUnit unit, DefenseUnit attacker, int power, List<DefenseEvent> events)
@@ -401,6 +478,13 @@ namespace Rivals.Battlefield
             else
             {
                 Defeated++;
+                if (++RallyProgress == RallyGoal)
+                {
+                    int gain = Mathf.Min(2, MaxEnergy - Energy);
+                    Energy += gain;
+                    RallyProgress = 0;
+                    events.Add(new DefenseEvent(DefenseEventKind.Rally, defender, defender.Cell, amount: gain));
+                }
                 if (defender.Spec.health < 9)
                 {
                     if (graves.Count == 12) graves.RemoveAt(0);

@@ -41,7 +41,23 @@ namespace Rivals.Harbor
         };
 
         private static Ledger state;
-        private static Ledger State => state ??= JsonUtility.FromJson<Ledger>(PlayerPrefs.GetString(Key, "{}")) ?? new Ledger();
+        private static Ledger State => state ??= Load();
+
+        // A damaged save must never stop the game from booting: fall back to a fresh ledger instead of throwing.
+        private static Ledger Load()
+        {
+            try
+            {
+                var ledger = JsonUtility.FromJson<Ledger>(PlayerPrefs.GetString(Key, "{}")) ?? new Ledger();
+                ledger.cleared = Mathf.Clamp(ledger.cleared, 0, VoyageCampaign.Count);
+                ledger.renown = Mathf.Max(0, ledger.renown);
+                return ledger;
+            }
+            catch (ArgumentException)
+            {
+                return new Ledger();
+            }
+        }
         public static int Renown => State.renown;
         public static int BestWave => State.bestWave;
         public static bool ReefTrainingComplete => State.reefTrainingComplete || Cleared > 0;

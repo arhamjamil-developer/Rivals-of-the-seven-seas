@@ -1,5 +1,6 @@
 using Rivals.Battlefield;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -8,7 +9,7 @@ namespace Rivals.Harbor
     public sealed class VoyagePause : MonoBehaviour
     {
         [SerializeField] private PirateMatch match;
-        [SerializeField] private VoyageAudio audio;
+        [SerializeField] private new VoyageAudio audio;
         [SerializeField] private GameObject panel;
         [SerializeField] private Button open, resume, returnHome, finishedHome;
         [SerializeField] private RectTransform continueButton;
@@ -28,7 +29,13 @@ namespace Rivals.Harbor
         {
             var run = match.Run;
             if (run == null) return;
-            open.interactable = !paused && run.Phase == DefensePhase.Playing && !run.ResupplyPending;
+            var keys = Keyboard.current;
+            if (keys != null && !loading && (keys.escapeKey.wasPressedThisFrame || keys.pKey.wasPressedThisFrame))
+            {
+                if (paused) Resume();
+                else if (match.SelectedCard < 0 && match.EscapeConsumedFrame != Time.frameCount) Pause();
+            }
+            open.interactable = !paused && run.Phase == DefensePhase.Playing && !run.ResupplyPending && !match.InTutorial;
             bool showHarbor = run.Phase == DefensePhase.Ready || run.Phase == DefensePhase.Lost || run.Phase == DefensePhase.Won &&
                 run.Mission.Index + 1 < VoyageCampaign.Count;
             if (finishedHome.gameObject.activeSelf == showHarbor) return;
@@ -40,7 +47,7 @@ namespace Rivals.Harbor
 
         private void Pause()
         {
-            if (paused || match.Run?.Phase != DefensePhase.Playing || match.Run.ResupplyPending) return;
+            if (paused || match.InTutorial || match.Run?.Phase != DefensePhase.Playing || match.Run.ResupplyPending) return;
             audio.Click();
             beforePause = Time.timeScale;
             Time.timeScale = 0;
@@ -68,6 +75,14 @@ namespace Rivals.Harbor
             VoyageSettings.Save();
             match.RecordProgress();
             SceneManager.LoadSceneAsync(HarborMenu.HarborScene);
+        }
+
+        // Phone calls, the home gesture or notification shade suspend the app; resume into the pause menu, not live combat.
+        private void OnApplicationPause(bool suspended)
+        {
+            if (!suspended) return;
+            VoyageSettings.Save();
+            if (!loading) Pause();
         }
 
         private void OnDestroy()

@@ -15,6 +15,7 @@ MonoBehaviour:
   displayName: Barnacle Surgeon
   faction: 1
   signatureName: Coral Suture
-  signatureDescription: Clip coral into a living graft that protects an ally.
+  signatureDescription: Healer. Restores health to a wounded enemy ally and gives
+    it a ward. Take the Surgeon out early.
   portrait: {fileID: 21300000, guid: 3fce7029c4e96dd4784c72c16df5c17b, type: 3}
   unitPrefab: {fileID: 772753123836080859, guid: 4940b60b4c028e74ea945716b1c92966, type: 3}

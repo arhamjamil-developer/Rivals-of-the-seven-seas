@@ -24,8 +24,36 @@ namespace Rivals.Battlefield
         private MaterialPropertyBlock gridProperties;
         private Renderer surfaceRenderer;
         private bool warningDimmed;
+        private Vector2 viewOffset;
 
         public Vector2 CellSize => new Vector2(laidOutSize.x / Columns, laidOutSize.y / Rows);
+        internal Vector2 ViewOffset => viewOffset;
+        internal Vector2 ViewHalfSize => new Vector2(viewCamera.aspect, 1) * viewCamera.orthographicSize;
+        internal Vector3 HomeViewPosition => viewCamera.transform.position - OffsetInWorld;
+        private Vector3 OffsetInWorld => viewCamera.transform.right * viewOffset.x + viewCamera.transform.up * viewOffset.y;
+
+        internal void PanView(Vector2 screenDelta)
+        {
+            var half = ViewHalfSize;
+            Vector2 next = viewOffset - screenDelta * (2 * half.y / Mathf.Max(1, viewCamera.pixelHeight));
+            SetViewOffset(ClampViewOffset(next));
+        }
+
+        internal void CenterView() => SetViewOffset(Vector2.zero);
+
+        private Vector2 ClampViewOffset(Vector2 offset)
+        {
+            var limit = ViewHalfSize * new Vector2(1.37f, .51f);
+            return new Vector2(Mathf.Clamp(offset.x, -limit.x, limit.x), Mathf.Clamp(offset.y, -limit.y, limit.y));
+        }
+
+        private void SetViewOffset(Vector2 offset)
+        {
+            if (viewOffset.Equals(offset)) return;
+            var cameraHome = HomeViewPosition;
+            viewOffset = offset;
+            viewCamera.transform.position = cameraHome + OffsetInWorld;
+        }
 
         internal void SetWarningDim(bool dim)
         {
@@ -79,6 +107,16 @@ namespace Rivals.Battlefield
             return index < cellAnchors.Length ? cellAnchors[index] : null;
         }
 
+        internal Rect CellScreenRect(Vector2Int cell)
+        {
+            var center = GetCellAnchor(cell.x, cell.y).position;
+            Vector2 half = CellSize * .5f;
+            Vector3 diagonal = transform.right * half.x + transform.up * half.y;
+            Vector3 min = viewCamera.WorldToScreenPoint(center - diagonal);
+            Vector3 max = viewCamera.WorldToScreenPoint(center + diagonal);
+            return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+        }
+
         public void RefreshLayout()
         {
             if (viewCamera == null || gridSurface == null)
@@ -88,6 +126,8 @@ namespace Rivals.Battlefield
             Rect viewport = target == null ? viewCamera.pixelRect : new Rect(0, 0, target.width, target.height);
             if (viewport.width <= 0 || viewport.height <= 0)
                 return;
+
+            if (viewOffset != Vector2.zero) SetViewOffset(ClampViewOffset(viewOffset));
 
             Rect usable = viewport;
             if (target == null)
@@ -102,9 +142,9 @@ namespace Rivals.Battlefield
 
             if (reserveLandscapeDeck && usable.width > usable.height)
             {
-                float bottom = usable.height * .275f;
-                usable.yMin += bottom;
-                usable.yMax -= bottom * .10f;
+                float height = usable.height;
+                usable.yMin += height * .275f;
+                usable.yMax -= height * .130f;
             }
 
             Rect board = FitInSafeArea(usable);
@@ -115,7 +155,7 @@ namespace Rivals.Battlefield
             Vector3 topRight = viewCamera.ViewportToWorldPoint(new Vector3(
                 (board.xMax - viewport.xMin) / viewport.width, (board.yMax - viewport.yMin) / viewport.height, depth));
 
-            Vector3 center = (topRight + bottomLeft) * 0.5f;
+            Vector3 center = (topRight + bottomLeft) * 0.5f - OffsetInWorld;
             if (transform.position != center || transform.rotation != cameraTransform.rotation)
                 transform.SetPositionAndRotation(center, cameraTransform.rotation);
 

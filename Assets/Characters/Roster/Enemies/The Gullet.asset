@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: The Gullet
   faction: 1
   signatureName: Deep Breath
-  signatureDescription: Send a surge over an outer lane and strand units caught on
-    it.
+  signatureDescription: Its surge interrupts attacks and briefly delays pirates who
+    survive the hit.
   portrait: {fileID: 21300000, guid: ad4ebc54bbbad7b4aababc84b96b7937, type: 3}
   unitPrefab: {fileID: 914641350964425835, guid: c9e785f3d4898af49836d72a1e00bf5d, type: 3}

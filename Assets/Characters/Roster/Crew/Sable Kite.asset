@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: Sable Kite
   faction: 0
   signatureName: Gullvault
-  signatureDescription: Vault over an adjacent enemy and strike from behind with
-    both knives.
+  signatureDescription: Skirmisher. Sable strikes quickly and deals extra damage
+    up close. Use him against a raider in the next tile.
   portrait: {fileID: 21300000, guid: d0de2d5e56b0a5042b314234d5a34ac4, type: 3}
   unitPrefab: {fileID: 4815450501648454385, guid: 5e7c86a9ee27a0649a39f6ee6b01e2c4, type: 3}

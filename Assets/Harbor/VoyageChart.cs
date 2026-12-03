@@ -14,7 +14,7 @@ namespace Rivals.Harbor
         }
 
         [SerializeField] private HarborMenu harbor;
-        [SerializeField] private VoyageAudio audio;
+        [SerializeField] private new VoyageAudio audio;
         [SerializeField] private Button[] ports;
         [SerializeField] private RawImage seaArt;
         [SerializeField] private Text seaTitle, seaDescription, campaignProgress;

@@ -15,6 +15,7 @@ MonoBehaviour:
   displayName: Shattermast Golem
   faction: 1
   signatureName: Hullbreaker
-  signatureDescription: Slam a hull arm into the grid with a shower of splinters.
+  signatureDescription: Heavy raider. Its slam hits the target and splashes into
+    neighboring lanes. Avoid clustering your crew.
   portrait: {fileID: 21300000, guid: 916478636a58feb4fad3aefdbacbe250, type: 3}
   unitPrefab: {fileID: 8101458558000160364, guid: 3da694f108592374e8b4e7ea1d3a1674, type: 3}

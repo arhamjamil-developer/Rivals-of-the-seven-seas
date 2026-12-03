@@ -15,6 +15,7 @@ MonoBehaviour:
   displayName: Ketu
   faction: 0
   signatureName: Break the Beat
-  signatureDescription: Strike both storm drums to delay an announced enemy action.
+  signatureDescription: "Disruptor. Ketu\u2019s drumbeat delays a raider and interrupts
+    any attack it is preparing."
   portrait: {fileID: 21300000, guid: 2256a32a2a22d414aa56de60ff033569, type: 3}
   unitPrefab: {fileID: 8974742851140920740, guid: bfc9d4039edfad7448bcca8a89332759, type: 3}

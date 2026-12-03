@@ -15,6 +15,7 @@ MonoBehaviour:
   displayName: Drowned Punisher
   faction: 1
   signatureName: Unpaid Dues
-  signatureDescription: Mark the crew's next card with a tax of one extra Energy.
+  signatureDescription: Drains one Energy whenever his attack hits a pirate who survives.
+    Keep Energy in reserve.
   portrait: {fileID: 21300000, guid: 986f5912b6caf764db26eff8301aa413, type: 3}
   unitPrefab: {fileID: 9163427047193679605, guid: 2cea48b138b86d349bd6e56f6b125636, type: 3}
