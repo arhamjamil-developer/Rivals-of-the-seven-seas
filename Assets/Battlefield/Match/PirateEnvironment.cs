@@ -12,15 +12,28 @@ namespace Rivals.Battlefield
         [SerializeField] private SpriteRenderer[] floatingProps;
         [SerializeField] private Renderer sea;
         [SerializeField] private Texture2D seaVoyages;
-        private float crewImpactUntil;
+        private float crewImpactUntil, crewImpactStrength;
         private MaterialPropertyBlock water;
+        private static readonly int Pennant = Shader.PropertyToID("_AdmiralPennant");
         private float current = 1;
         private bool waterReduced;
 
-        public void ShakeCrewShip() => crewImpactUntil = Time.time + .28f;
+        public void ShakeCrewShip(bool critical)
+        {
+            float remaining = Mathf.Clamp01((crewImpactUntil - Time.time) / .28f) * crewImpactStrength;
+            crewImpactUntil = Time.time + .28f;
+            crewImpactStrength = Mathf.Max(remaining, critical ? 1 : .42f);
+        }
 
         public void ApplyVoyage(VoyageMission mission)
         {
+            if (southShip && VoyageProgress.HasPennant)
+            {
+                var pennant = new MaterialPropertyBlock();
+                southShip.GetPropertyBlock(pennant);
+                pennant.SetFloat(Pennant, 1);
+                southShip.SetPropertyBlock(pennant);
+            }
             if (!sea) return;
             water ??= new MaterialPropertyBlock();
             sea.GetPropertyBlock(water);
@@ -75,7 +88,8 @@ namespace Rivals.Battlefield
         private void PlaceShip(SpriteRenderer ship, Transform wake, float direction, float center, float width, float height, float time)
         {
             float bob = Mathf.Sin(time * .78f) * .055f;
-            float impact = direction < 0 ? Mathf.Clamp01((crewImpactUntil - Time.time) / .28f) : 0;
+            float impact = direction < 0 && !waterReduced
+                ? Mathf.Clamp01((crewImpactUntil - Time.time) / .28f) * crewImpactStrength : 0;
             float recoil = impact * Mathf.Sin(Time.time * 62f) * .085f;
             float shore = center + direction * height * 4;
             float shipHeight = height * 1.54f;

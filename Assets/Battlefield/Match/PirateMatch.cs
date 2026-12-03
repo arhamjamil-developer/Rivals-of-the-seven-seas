@@ -20,22 +20,27 @@ namespace Rivals.Battlefield
         private static readonly int TintId = Shader.PropertyToID("_Tint");
         private static readonly int BurstId = Shader.PropertyToID("_Burst");
         private static readonly int TargetId = Shader.PropertyToID("_Target");
+        private static readonly int PreviewId = Shader.PropertyToID("_Preview");
         private static readonly int MotionId = Shader.PropertyToID("_Motion");
         private static readonly int HitId = Shader.PropertyToID("_Hit");
         private static readonly int ChargeId = Shader.PropertyToID("_Charge");
         private static readonly int FadeId = Shader.PropertyToID("_Fade");
+        private static readonly int SpiritId = Shader.PropertyToID("_Spirit");
         private static readonly Color Threat = new Color32(247, 75, 86, 214);
         private static readonly Color Sail = new Color32(65, 224, 239, 217);
         private static readonly Color DropReady = new Color32(123, 255, 209, 255);
         private static readonly Color DropBlocked = new Color32(255, 110, 93, 255);
-        private const string Guidance = "Drag a crew card onto a cyan tile, or tap a card and then a tile.";
+        private static readonly Color GuideGold = new Color32(255, 204, 109, 255);
+        private static readonly Color RangeBlue = new Color32(126, 232, 255, 185);
+        private const string Guidance = "Drag a card to deploy. Or tap a card, then tap a tile to preview.";
+        private const float ReviveDuration = .54f;
 
         private sealed class Piece
         {
             public PirateUnitAnimator actor;
             public SpriteRenderer art, healthBack, health;
             public Vector3 start;
-            public float movingUntil, goneAt, hitUntil, windupUntil, visualHealth;
+            public float movingUntil, goneAt, hitUntil, windupUntil, riseUntil, visualHealth;
         }
 
         private readonly Dictionary<DefenseUnit, Piece> pieces = new();
@@ -49,13 +54,26 @@ namespace Rivals.Battlefield
         private Sprite barSprite;
         private int selected = -1;
         private int dragged = -1;
-        private Vector2Int? dropPreview;
+        private Vector2Int? dropPreview, tapPreview;
         private float nextHud;
         private bool ended, recorded, switching;
+        private enum ReefStep { None, FirstDeployment, WaitingForFlank, CoverFlank }
+        private ReefStep reefStep;
+        private int firstCrew = -1, flankCrew = -1;
+        private int startingBestWave, startingBestHull, startingRenown;
         private string message = Guidance;
 
         public PirateDefenseRun Run { get; private set; }
         public int SelectedCard => selected;
+        private int GuideCard => reefStep == ReefStep.FirstDeployment ? firstCrew : reefStep == ReefStep.CoverFlank ? flankCrew : -1;
+        private Vector2Int GuideTile => new(reefStep == ReefStep.CoverFlank ? 1 : 0, PirateDefenseRun.HomeRow);
+        private string GuidePrompt => reefStep switch
+        {
+            ReefStep.FirstDeployment => $"1/2  Deploy {Run.CrewCards[firstCrew].profile.DisplayName} on the gold tile.",
+            ReefStep.WaitingForFlank => "Your pirate attacks automatically. Watch for the next raider.",
+            ReefStep.CoverFlank => $"2/2  A raider is coming down lane 2. Deploy {Run.CrewCards[flankCrew].profile.DisplayName} on the gold tile.",
+            _ => null
+        };
 
         private void Start()
         {
@@ -70,6 +88,11 @@ namespace Rivals.Battlefield
                 tiles[row * BattleGrid.Columns + col] = MakeMarker("Deployment Marker", grid.GetCellAnchor(col, row), -200);
             var mission = VoyageCampaign.TakeSelection();
             Run = new PirateDefenseRun(roster, mission);
+            for (int i = 0; i < Run.CrewCards.Count; i++)
+            {
+                if (Run.CrewCards[i].ability == BattleAbility.Call) firstCrew = i;
+                if (Run.CrewCards[i].ability == BattleAbility.Chain) flankCrew = i;
+            }
             environment?.ApplyVoyage(mission);
             hud.Bind(this, Run.CrewCards);
             Refresh();
@@ -98,6 +121,11 @@ namespace Rivals.Battlefield
         public void Continue()
         {
             if (switching) return;
+            if (Run.ResupplyPending)
+            {
+                ChooseResupply(true);
+                return;
+            }
             if (Run.Phase == DefensePhase.Won)
             {
                 switching = true;
@@ -115,22 +143,38 @@ namespace Rivals.Battlefield
                 }
                 pieces.Clear();
                 combat?.Reset();
+                hud.ClearHullPulse();
                 Run = new PirateDefenseRun(roster, Run.Mission);
                 voyageAudio?.StartTheme();
             }
             if (Run.Phase != DefensePhase.Ready) return;
             Run.Begin();
+            startingBestWave = VoyageProgress.BestWave;
+            startingBestHull = Run.Mission == null ? 0 : VoyageProgress.BestHull(Run.Mission.Index);
+            startingRenown = VoyageProgress.Renown;
+            reefStep = Run.Mission?.Index == 0 && !VoyageProgress.ReefTrainingComplete && firstCrew >= 0 && flankCrew >= 0
+                ? ReefStep.FirstDeployment : ReefStep.None;
             ended = recorded = false;
             selected = -1;
+            tapPreview = null;
             message = Guidance;
             audioFx.PlayOneShot(waveBell, .65f);
             hud.HideOverlay();
             Refresh();
         }
 
+        internal void ChooseResupply(bool repair)
+        {
+            if (!Run.ChooseResupply(repair)) return;
+            message = repair ? "Repairs complete. Hold the next wave." : "Energy recovers faster during wave 3.";
+            hud.HideOverlay();
+            Refresh();
+        }
+
         public void SelectCard(int card)
         {
-            if (dragged >= 0 || Run.Phase != DefensePhase.Playing || (uint)card >= Run.CrewCards.Count) return;
+            if (dragged >= 0 || Run.Phase != DefensePhase.Playing || Run.ResupplyPending ||
+                (uint)card >= Run.CrewCards.Count || !AllowsCard(card)) return;
             if (selected == card)
             {
                 selected = -1;
@@ -140,7 +184,7 @@ namespace Rivals.Battlefield
             {
                 selected = card;
                 var unit = Run.CrewCards[card];
-                message = $"{unit.profile.DisplayName} · {unit.profile.SignatureName}. Tap a cyan tile.";
+                message = $"{unit.profile.DisplayName} · Tap a cyan tile to preview its attack range.";
                 audioFx.PlayOneShot(orderSound, .62f);
             }
             else
@@ -149,17 +193,27 @@ namespace Rivals.Battlefield
                 message = Run.InPlay(card) ? "That pirate is already at sea." :
                     Run.Cooldown(card) > 0 ? "That pirate is recovering." : "Wait for more Energy.";
             }
+            tapPreview = null;
             Refresh();
         }
 
         public void TapCell(Vector2Int cell)
         {
-            if (dragged < 0 && selected >= 0 && Run.Phase == DefensePhase.Playing) DeployCard(selected, cell);
+            if (dragged >= 0 || selected < 0 || !CanDrop(selected, cell)) return;
+            if (GuideCard >= 0 || tapPreview == cell) DeployCard(selected, cell);
+            else
+            {
+                tapPreview = cell;
+                message = "Blue markers show attack range. Tap the gold tile again to deploy.";
+                Refresh();
+            }
         }
 
         internal bool BeginCardDrag(int card)
         {
-            if (Time.timeScale <= 0 || !Run.CardReady(card)) return false;
+            if (Time.timeScale <= 0 || Run.ResupplyPending || !AllowsCard(card) || !Run.CardReady(card)) return false;
+            selected = -1;
+            tapPreview = null;
             dragged = card;
             audioFx.PlayOneShot(orderSound, .62f);
             Refresh();
@@ -187,11 +241,14 @@ namespace Rivals.Battlefield
             else Refresh();
         }
 
-        private bool CanDrop(int card, Vector2Int cell) =>
-            Time.timeScale > 0 && Run.CardReady(card) && PirateDefenseRun.Home(cell) && Run.At(cell) == null;
+        private bool AllowsCard(int card) => reefStep == ReefStep.None || card == GuideCard;
+
+        private bool CanDrop(int card, Vector2Int cell) => Time.timeScale > 0 && !Run.ResupplyPending && AllowsCard(card) &&
+            (GuideCard < 0 || cell == GuideTile) && Run.CardReady(card) && PirateDefenseRun.Home(cell) && Run.At(cell) == null;
 
         private void DeployCard(int card, Vector2Int cell)
         {
+            if (reefStep != ReefStep.None && !CanDrop(card, cell)) return;
             events.Clear();
             var choice = Run.CrewCards[card];
             if (!Run.Deploy(card, cell, events))
@@ -202,7 +259,15 @@ namespace Rivals.Battlefield
                 return;
             }
             message = $"{choice.profile.DisplayName} is defending lane {cell.x + 1}.";
+            if (reefStep == ReefStep.FirstDeployment) reefStep = ReefStep.WaitingForFlank;
+            else if (reefStep == ReefStep.CoverFlank)
+            {
+                reefStep = ReefStep.None;
+                VoyageProgress.CompleteReefTraining();
+                message = "Both lanes are covered. Watch for raiders in the other lanes.";
+            }
             selected = -1;
+            tapPreview = null;
             Deliver();
             audioFx.PlayOneShot(orderSound, .8f);
             Refresh();
@@ -210,7 +275,8 @@ namespace Rivals.Battlefield
 
         private void Update()
         {
-            if (Run == null || Run.Phase != DefensePhase.Playing) return;
+            if (Run == null || Run.Phase != DefensePhase.Playing || Time.timeScale <= 0 || Run.ResupplyPending ||
+                GuideCard >= 0) return;
             events.Clear();
             Run.Tick(Time.deltaTime, events);
             Deliver();
@@ -228,7 +294,14 @@ namespace Rivals.Battlefield
                     message = "Mission complete.";
                     audioFx.PlayOneShot(waveBell, .8f);
                     string reward = firstClear ? $"\n+{mission.Reward} Renown" : "";
-                    hud.ShowOverlay("Mission complete", $"{mission.Name}\n{Run.Defeated} defeated · {Run.Hull} hull remaining{reward}",
+                    string medal = startingBestHull >= VoyageProgress.GoldMedalHull ?
+                        $"Gold medal · Best: {VoyageProgress.BestHull(mission.Index)} hull" :
+                        Run.Hull >= VoyageProgress.GoldMedalHull ? "Gold medal earned" :
+                        $"Finish with {VoyageProgress.GoldMedalHull - Run.Hull} more hull for gold";
+                    string milestone = startingRenown < VoyageProgress.PennantRenown && VoyageProgress.HasPennant
+                        ? "Unlocked the admiral’s pennant"
+                        : VoyageProgress.PennantProgress;
+                    hud.ShowOverlay("Mission complete", $"{mission.Name} · {Run.Hull} hull{reward}\n{medal}\n{milestone}",
                         mission.Index + 1 < VoyageCampaign.Count ? "Next Mission" : "Harbor");
                 }
                 else
@@ -236,8 +309,8 @@ namespace Rivals.Battlefield
                     message = Run.Hull == 0 ? "Your ship was lost." : "Mission failed.";
                     voyageAudio?.PlayDefeat();
                     string summary = mission == null ?
-                        $"Reached wave {Run.Wave} in {seconds / 60:00}:{seconds % 60:00}. Enemies defeated: {Run.Defeated}." :
-                        $"{Run.Defeated} of {mission.Defeats} defeated · {Run.Hull} hull remaining\n{mission.Brief}";
+                        EndlessResult(seconds) : $"{Run.Defeated} of {mission.Defeats} defeated · {Run.Hull} hull remaining\n" +
+                        (startingBestHull > 0 ? $"Best clear: {startingBestHull} hull. Gold at {VoyageProgress.GoldMedalHull}." : mission.Brief);
                     hud.ShowOverlay(Run.Hull == 0 ? "Ship lost" : "Mission failed", summary, "Sail Again");
                 }
                 Refresh();
@@ -250,6 +323,14 @@ namespace Rivals.Battlefield
             }
         }
 
+        private string EndlessResult(int seconds)
+        {
+            int best = VoyageProgress.BestWave;
+            string next = Run.Wave > startingBestWave ? "New personal best" : Run.Wave == best ? "Personal best matched" :
+                $"{best - Run.Wave} {(best - Run.Wave == 1 ? "wave" : "waves")} from your best";
+            return $"Reached wave {Run.Wave} in {seconds / 60:00}:{seconds % 60:00} · {Run.Defeated} defeated\n{next}\nNext target: Wave {best + 1}";
+        }
+
         private void Deliver()
         {
             bool reducedMotion = VoyageSettings.ReducedMotion;
@@ -260,12 +341,22 @@ namespace Rivals.Battlefield
                     message = $"Wave {Run.Wave}. Stronger enemies are coming faster.";
                     audioFx.PlayOneShot(waveBell, .7f);
                     if (Run.Wave == 3) voyageAudio?.StartHeavySeas();
+                    if (Run.ResupplyPending)
+                    {
+                        selected = -1;
+                        hud.ShowResupply(Run.ResupplyRepair);
+                    }
                     combat?.Wave(grid.transform.position + Vector3.back * .14f);
                     continue;
                 }
-                if (change.Kind == DefenseEventKind.Spawn)
+                if (change.Kind is DefenseEventKind.Spawn or DefenseEventKind.Revive)
                 {
-                    Show(change.Unit);
+                    Show(change.Unit, change.Kind == DefenseEventKind.Revive);
+                    if (!change.Unit.Crew && reefStep == ReefStep.WaitingForFlank && change.Cell.x == 1)
+                        reefStep = ReefStep.CoverFlank;
+                    if (Run.Mission?.IsBellEncounter == true && change.Kind == DefenseEventKind.Spawn &&
+                        change.Unit.Spec.ability == BattleAbility.Bell)
+                        message = "Bell Diver incoming. Focus that lane before it can revive the fallen.";
                     continue;
                 }
                 if (!pieces.TryGetValue(change.Unit, out var piece)) continue;
@@ -315,9 +406,10 @@ namespace Rivals.Battlefield
                         piece.movingUntil = 0;
                         piece.actor.Play(PiratePose.Attack);
                         piece.goneAt = Time.time + .58f;
-                        var hull = CellPosition(change.Cell) + Vector3.down * (.71f * grid.CellSize.y);
+                        var hull = CellPosition(change.Cell) + Vector3.down * (.25f * grid.CellSize.y) + Vector3.back * .08f;
                         combat?.Breach(hull, change.Amount);
-                        if (!reducedMotion) environment?.ShakeCrewShip();
+                        hud.PulseHull();
+                        if (!reducedMotion) environment?.ShakeCrewShip(change.Amount >= 4 || Run.Hull <= 5);
                         audioFx.PlayOneShot(blastSound, .85f);
                         message = $"Lane {change.Cell.x + 1} breached. Deploy a defender there.";
                         break;
@@ -325,7 +417,7 @@ namespace Rivals.Battlefield
             }
         }
 
-        private void Show(DefenseUnit unit)
+        private void Show(DefenseUnit unit, bool revived)
         {
             var actor = Instantiate(unit.Spec.profile.UnitPrefab, transform);
             actor.name = unit.Spec.profile.DisplayName;
@@ -337,10 +429,12 @@ namespace Rivals.Battlefield
                 actor = actor,
                 art = unitArt,
                 visualHealth = unit.Health,
+                riseUntil = revived ? Time.time + ReviveDuration : 0,
                 healthBack = MakeBar("Health back", actor.transform, new Color32(8, 17, 22, 236), 55),
                 health = MakeBar("Health", actor.transform, unit.Crew ? Sail : Threat, 56)
             });
-            combat?.Deployment(unit.Cell, unit.Crew);
+            if (revived) combat?.Revive(unit.Cell);
+            else combat?.Deployment(unit.Cell, unit.Crew);
         }
 
         private SpriteRenderer MakeBar(string name, Transform parent, Color color, int order)
@@ -384,6 +478,8 @@ namespace Rivals.Battlefield
                 }
                 float hit = Mathf.Clamp01((piece.hitUntil - Time.time) / .18f);
                 if (!reducedMotion) position.y += (unit.Crew ? -.11f : .11f) * cell.y * hit;
+                float spirit = Mathf.Clamp01((piece.riseUntil - Time.time) / ReviveDuration);
+                if (!reducedMotion) position.y -= .26f * cell.y * spirit * spirit;
                 piece.actor.transform.position = position;
                 float charge = Mathf.Clamp01((piece.windupUntil - Time.time) * 3);
                 float alpha = piece.goneAt > 0 ? Mathf.Clamp01((piece.goneAt - Time.time) / .24f) : 1;
@@ -392,7 +488,8 @@ namespace Rivals.Battlefield
                     paint.Clear();
                     paint.SetFloat(HitId, hit * (reducedMotion ? .38f : 1));
                     paint.SetFloat(ChargeId, charge);
-                    paint.SetFloat(FadeId, alpha);
+                    paint.SetFloat(FadeId, alpha * (1 - .62f * spirit));
+                    paint.SetFloat(SpiritId, spirit);
                     piece.art.SetPropertyBlock(paint);
                 }
                 piece.visualHealth = Mathf.MoveTowards(piece.visualHealth, unit.Health, Time.deltaTime * 18);
@@ -410,7 +507,8 @@ namespace Rivals.Battlefield
             }
             foreach (var art in tiles)
                 if (art.enabled) art.transform.localScale = new Vector3(cell.x, cell.y, 1);
-            combat?.Draw(Time.time, reducedMotion);
+            bool warning = combat?.Draw(Time.time, reducedMotion) ?? false;
+            grid.SetWarningDim(warning && Run.Phase == DefensePhase.Playing);
         }
 
         private MeshRenderer MakeMarker(string name, Transform parent, int order)
@@ -425,7 +523,7 @@ namespace Rivals.Battlefield
             return art;
         }
 
-        private void Tint(MeshRenderer art, Color color, bool target, bool reducedMotion)
+        private void Tint(MeshRenderer art, Color color, bool target, float preview, bool reducedMotion)
         {
             art.enabled = color.a > 0;
             if (!art.enabled) return;
@@ -433,6 +531,7 @@ namespace Rivals.Battlefield
             paint.SetColor(TintId, color);
             paint.SetFloat(BurstId, 0);
             paint.SetFloat(TargetId, target ? 1 : 0);
+            paint.SetFloat(PreviewId, preview);
             paint.SetFloat(MotionId, reducedMotion ? 0 : 1);
             art.SetPropertyBlock(paint);
         }
@@ -440,26 +539,48 @@ namespace Rivals.Battlefield
         private void Refresh()
         {
             int activeCard = dragged >= 0 ? dragged : selected;
-            bool ready = activeCard >= 0 && Run.CardReady(activeCard);
+            bool ready = activeCard >= 0 && Run.CardReady(activeCard) && !Run.ResupplyPending;
             bool reducedMotion = VoyageSettings.ReducedMotion;
-            hud.Render(Run, activeCard, dragged >= 0 ? "Release to deploy on the marked tile." : message);
+            hud.Render(Run, activeCard, GuidePrompt ?? (dragged >= 0 ? "Release on a cyan tile to deploy." : message), GuideCard);
+            var origin = dragged >= 0 ? dropPreview : GuideCard >= 0 ? GuideTile : tapPreview;
+            bool showsRange = ready && origin.HasValue && CanDrop(activeCard, origin.Value);
+            var aim = origin.GetValueOrDefault();
+            int reach = showsRange ? Run.CrewCards[activeCard].reach : 0;
+            int splash = showsRange ? PirateDefenseRun.SplashRadius(Run.CrewCards[activeCard].ability) : 0;
             for (int row = 0; row < BattleGrid.Rows; row++)
             for (int col = 0; col < BattleGrid.Columns; col++)
             {
                 var cell = new Vector2Int(col, row);
                 var occupant = Run.At(cell);
                 Color color = Color.clear;
-                bool target = dragged >= 0 && dropPreview == cell;
+                bool target = (dragged >= 0 && dropPreview == cell) || (dragged < 0 && tapPreview == cell);
+                float preview = 0;
                 if (Run.Phase == DefensePhase.Playing)
                 {
-                    if (target)
-                        color = CanDrop(dragged, cell) ? DropReady : DropBlocked;
-                    else if (ready && PirateDefenseRun.Home(cell) && occupant == null)
+                    if (GuideCard >= 0 && GuideTile == cell)
+                    {
+                        color = GuideGold;
+                        target = true;
+                    }
+                    else if (target)
+                        color = CanDrop(activeCard, cell) ? dragged >= 0 ? DropReady : GuideGold : DropBlocked;
+                    else if (showsRange && row < aim.y && row >= aim.y - reach && Mathf.Abs(col - aim.x) <= splash)
+                    {
+                        color = RangeBlue;
+                        preview = col == aim.x ? 1 : .5f;
+                    }
+                    else if (row > 0 && row <= PirateDefenseRun.HomeRow && occupant == null &&
+                        Run.At(cell + Vector2Int.down) is { Crew: false })
+                    {
+                        color = GuideGold;
+                        preview = 2;
+                    }
+                    else if (ready && GuideCard < 0 && CanDrop(activeCard, cell))
                         color = Sail;
                     else if (row >= 6 && occupant != null && !occupant.Crew)
                         color = Threat;
                 }
-                Tint(tiles[row * BattleGrid.Columns + col], color, target, reducedMotion);
+                Tint(tiles[row * BattleGrid.Columns + col], color, target, preview, reducedMotion);
             }
         }
     }

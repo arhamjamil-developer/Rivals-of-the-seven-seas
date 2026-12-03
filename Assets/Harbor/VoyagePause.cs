@@ -28,18 +28,19 @@ namespace Rivals.Harbor
         {
             var run = match.Run;
             if (run == null) return;
-            open.interactable = !paused && run.Phase == DefensePhase.Playing;
+            open.interactable = !paused && run.Phase == DefensePhase.Playing && !run.ResupplyPending;
             bool showHarbor = run.Phase == DefensePhase.Ready || run.Phase == DefensePhase.Lost || run.Phase == DefensePhase.Won &&
                 run.Mission.Index + 1 < VoyageCampaign.Count;
             if (finishedHome.gameObject.activeSelf == showHarbor) return;
             finishedHome.gameObject.SetActive(showHarbor);
+            if (run.ResupplyPending) return;
             if (showHarbor) HarborMenu.Place(continueButton, .08f, .07f, .475f, .27f);
             else HarborMenu.Place(continueButton, .19f, .07f, .81f, .27f);
         }
 
         private void Pause()
         {
-            if (paused || match.Run?.Phase != DefensePhase.Playing) return;
+            if (paused || match.Run?.Phase != DefensePhase.Playing || match.Run.ResupplyPending) return;
             audio.Click();
             beforePause = Time.timeScale;
             Time.timeScale = 0;

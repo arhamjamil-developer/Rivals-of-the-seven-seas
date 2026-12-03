@@ -29,18 +29,76 @@ Shader "Rivals/Harbor Water"
                 output.color = input.color;
                 return output;
             }
+            float WaterMask(float2 uv)
+            {
+                // These soft boundaries follow the open water in the Harbor at Dusk painting.
+                float foreground = 1 - smoothstep(.350, .366, uv.y);
+
+                float leftShore = .448 + .16 * smoothstep(.09, .35, uv.x);
+                float leftOfShip = lerp(.257, .335, smoothstep(.39, .59, uv.y));
+                float leftWater = (1 - smoothstep(leftShore - .014, leftShore, uv.y)) *
+                    (1 - smoothstep(leftOfShip - .015, leftOfShip, uv.x));
+
+                float rightOfShip = lerp(.53, .60, smoothstep(.39, .52, uv.y));
+                float rightShore = lerp(.77, .665, smoothstep(.46, .62, uv.y));
+                float channel = smoothstep(rightOfShip, rightOfShip + .015, uv.x) *
+                    (1 - smoothstep(rightShore - .016, rightShore, uv.x)) *
+                    (1 - smoothstep(.626, .645, uv.y));
+
+                return max(foreground, max(leftWater, channel));
+            }
+
+            float LanternHalo(float2 uv, float2 center, float radius)
+            {
+                float2 offset = (uv - center) * float2(1, 1.78) / radius;
+                return 1 - smoothstep(0, 1, dot(offset, offset));
+            }
+
+            float WarmLight(half3 color)
+            {
+                return smoothstep(.04, .22, color.r - color.b) * smoothstep(.09, .4, color.r);
+            }
+
             half4 Frag(Varyings input) : SV_Target
             {
                 float2 uv = input.uv;
-                float water = 1 - smoothstep(.39, .59, uv.y);
+                half4 painting = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv);
+                float warmLight = WarmLight(painting.rgb);
+
+                // Anchor the glow to lanterns in the painting's original UV coordinates.
+                float lanternGlow = LanternHalo(uv, float2(.117, .781), .038);
+                lanternGlow += LanternHalo(uv, float2(.125, .566), .027);
+                lanternGlow += LanternHalo(uv, float2(.320, .476), .028);
+                lanternGlow += LanternHalo(uv, float2(.434, .461), .030);
+                lanternGlow += LanternHalo(uv, float2(.661, .583), .026);
+                lanternGlow += LanternHalo(uv, float2(.877, .407), .025);
+                half3 glow = half3(.12, .061, .018) * lanternGlow;
+
+                // Keep painted gold highlights stationary and move the cooler water and foam.
+                float motion = WaterMask(uv) * (1 - saturate(max(warmLight, lanternGlow))) * _Motion;
+                if (motion <= 0) return half4(saturate(painting.rgb + glow), painting.a) * input.color;
+
                 float time = _Time.y;
-                float y = uv.y * 92 + sin(uv.x * 19 + time * .71) * 2.4;
-                uv.x += sin(y - time * 1.36) * .0028 * water * _Motion;
-                uv.y += sin(uv.x * 44 + time * .91) * .0014 * water * _Motion;
-                half4 paint = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, saturate(uv));
-                half motionGlint = (half)(smoothstep(.64, .98, sin(y + time * 1.2)) * water * _Motion * .06);
-                paint.rgb *= 1 + motionGlint;
-                return paint * input.color;
+                float depth = 1 - smoothstep(.22, .65, uv.y);
+                float swell = sin(uv.y * 92 + uv.x * 13 - time * 1.28);
+                float chop = sin(uv.y * 209 - uv.x * 31 - time * 2.45);
+                float2 ripples = float2(swell + .42 * chop, sin(uv.x * 43 + uv.y * 62 + time * .9));
+                ripples *= lerp(float2(.0009, .00045), float2(.0030, .0015), depth);
+
+                // Follow the pale foam diagonally behind the foreground ship.
+                float wakeCenter = lerp(.09, .54, smoothstep(.245, .435, uv.y));
+                float wake = (1 - smoothstep(.065, .155, abs(uv.x - wakeCenter))) *
+                    smoothstep(.22, .27, uv.y) * (1 - smoothstep(.44, .48, uv.y)) *
+                    smoothstep(.12, .52, min(painting.r, painting.g));
+                float wakeWave = sin(uv.y * 170 - uv.x * 64 + time * 3.15);
+                ripples += float2(-.0032, -.0017) * wakeWave * wake;
+
+                float2 warpedUV = saturate(uv + ripples * motion);
+                half4 animated = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, warpedUV);
+                float waterBlend = motion * WaterMask(warpedUV) * (1 - WarmLight(animated.rgb));
+                painting.rgb = lerp(painting.rgb, animated.rgb, waterBlend);
+                painting.rgb *= 1 + waterBlend * (.027 * swell + .10 * wake * wakeWave);
+                return half4(saturate(painting.rgb + glow), painting.a) * input.color;
             }
             ENDHLSL
         }

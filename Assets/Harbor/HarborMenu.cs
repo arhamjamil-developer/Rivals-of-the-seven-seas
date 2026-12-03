@@ -39,7 +39,14 @@ namespace Rivals.Harbor
             roster.onClick.AddListener(() => Travel(RosterScene));
             openSettings.onClick.AddListener(OpenSettings);
             closeSettings.onClick.AddListener(CloseSettings);
-            openChart.onClick.AddListener(() => OpenPanel(chart));
+            openChart.GetComponentInChildren<Text>().text = VoyageProgress.Cleared >= VoyageCampaign.Count ? "Seven Seas" :
+                VoyageProgress.ReefTrainingComplete ? "Continue Voyage" : "Start Voyage";
+            openChart.onClick.AddListener(() =>
+            {
+                if (VoyageProgress.Cleared >= VoyageCampaign.Count) OpenPanel(chart);
+                else BeginVoyage(VoyageCampaign.Get(VoyageProgress.Unlocked));
+            });
+            AddChartButton();
             closeChart.onClick.AddListener(() => ClosePanel(chart));
             openQuests.onClick.AddListener(() => OpenPanel(quests));
             closeQuests.onClick.AddListener(() => ClosePanel(quests));
@@ -65,6 +72,20 @@ namespace Rivals.Harbor
         }
 
         private void OpenSettings() => OpenPanel(settings);
+
+        private void AddChartButton()
+        {
+            var map = Instantiate(openQuests, openQuests.transform.parent);
+            map.name = "Open Sea Chart";
+            map.GetComponentInChildren<Text>().text = "Chart";
+            map.onClick.AddListener(() => OpenPanel(chart));
+            Button[] shortcuts = { map, openQuests, roster, openSettings };
+            for (int i = 0; i < shortcuts.Length; i++)
+            {
+                var rect = (RectTransform)shortcuts[i].transform;
+                Place(rect, i * .25f, rect.anchorMin.y, (i + 1) * .25f - .018f, rect.anchorMax.y);
+            }
+        }
 
         private void CloseSettings()
         {

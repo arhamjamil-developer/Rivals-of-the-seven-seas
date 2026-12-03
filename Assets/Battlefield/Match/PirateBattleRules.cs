@@ -9,7 +9,7 @@ namespace Rivals.Battlefield
 {
     public enum BattleAbility { Call, Chain, Vault, Guard, Delay, Surge, Broadside, Hull, Bloom, Graft, Bind, Bell, Tax, Keg }
     public enum DefensePhase { Ready, Playing, Lost, Won }
-    public enum DefenseEventKind { Spawn, Move, Windup, Attack, Hit, Restore, Death, Breach, Wave }
+    public enum DefenseEventKind { Spawn, Move, Windup, Attack, Hit, Restore, Death, Breach, Wave, Revive }
     internal enum DefenseCast { Damage, Heal, Raise }
 
     [Serializable]
@@ -82,6 +82,8 @@ namespace Rivals.Battlefield
         private readonly DefenseUnit[,] occupancy = new DefenseUnit[BattleGrid.Columns, BattleGrid.Rows];
         private int spawned;
         private float nextSpawn, nextEnergy;
+        private int boostedWave;
+        private bool resupplyChosen;
 
         public IReadOnlyList<DefenseUnit> Units => units;
         public IReadOnlyList<BattleUnitSpec> CrewCards { get; }
@@ -94,6 +96,8 @@ namespace Rivals.Battlefield
         public int ThreatsPassed { get; private set; }
         public int Deployments { get; private set; }
         public VoyageMission Mission { get; }
+        public bool ResupplyPending => Mission == null && Phase == DefensePhase.Playing && Wave == 3 && !resupplyChosen;
+        public int ResupplyRepair => Mathf.Min(3, MaxHull - Hull);
 
         public PirateDefenseRun(BattleUnitSpec[] roster, VoyageMission mission = null)
         {
@@ -115,6 +119,23 @@ namespace Rivals.Battlefield
         public DefenseUnit At(Vector2Int cell) => Inside(cell) ? occupancy[cell.x, cell.y] : null;
         public static bool Home(Vector2Int cell) => Inside(cell) && cell.y >= HomeRow;
         public static int Distance(Vector2Int a, Vector2Int b) => Mathf.Abs(a.x - b.x) + Mathf.Abs(a.y - b.y);
+        internal static int SplashRadius(BattleAbility ability) =>
+            ability is BattleAbility.Chain or BattleAbility.Broadside or BattleAbility.Hull or BattleAbility.Keg ? 1 : 0;
+
+        internal bool ChooseResupply(bool repair)
+        {
+            if (!ResupplyPending || repair && ResupplyRepair == 0) return false;
+            resupplyChosen = true;
+            if (repair) Hull += ResupplyRepair;
+            else
+            {
+                boostedWave = Wave;
+                nextEnergy = Mathf.Min(nextEnergy, Elapsed + EnergyInterval);
+            }
+            return true;
+        }
+
+        private float EnergyInterval => (Mission?.Sea.EnergyInterval ?? 2.3f) * (Wave == boostedWave ? .67f : 1f);
 
         public bool InPlay(int card) => units.Exists(unit => unit.Crew && unit.Alive && unit.Spec == CrewCards[card]);
         public float Cooldown(int card) => Mathf.Max(0, redeployAt[card] - Elapsed);
@@ -123,7 +144,7 @@ namespace Rivals.Battlefield
 
         public bool Deploy(int card, Vector2Int cell, List<DefenseEvent> events)
         {
-            if (!CardReady(card) || !Home(cell) || At(cell) != null) return false;
+            if (ResupplyPending || !CardReady(card) || !Home(cell) || At(cell) != null) return false;
             var spec = CrewCards[card];
             Energy -= spec.energy;
             Deployments++;
@@ -135,19 +156,20 @@ namespace Rivals.Battlefield
 
         public void Tick(float seconds, List<DefenseEvent> events)
         {
-            if (Phase != DefensePhase.Playing || seconds <= 0) return;
+            if (Phase != DefensePhase.Playing || ResupplyPending || seconds <= 0) return;
             Elapsed += seconds;
             int wave = 1 + Mathf.FloorToInt(Elapsed / WaveLength);
             if (wave != Wave)
             {
                 Wave = wave;
                 events.Add(new DefenseEvent(DefenseEventKind.Wave, null, default));
+                if (ResupplyPending) return;
             }
 
             if (Elapsed >= nextEnergy)
             {
                 Energy = Mathf.Min(MaxEnergy, Energy + 1);
-                nextEnergy = Elapsed + (Mission?.Sea.EnergyInterval ?? 2.3f);
+                nextEnergy = Elapsed + EnergyInterval;
             }
 
             if (Elapsed >= nextSpawn)
@@ -186,15 +208,18 @@ namespace Rivals.Battlefield
         private bool Spawn(List<DefenseEvent> events)
         {
             if (units.Count(unit => !unit.Crew && unit.Alive) >= Mathf.Min(15, 3 + Wave * 2)) return false;
-            int firstLane = (spawned + spawned / BattleGrid.Columns) % BattleGrid.Columns;
-            for (int attempt = 0; attempt < BattleGrid.Columns; attempt++)
+            bool bellEncounter = Mission?.IsBellEncounter == true && spawned < 2;
+            int firstLane = bellEncounter ? 1 : (spawned + spawned / BattleGrid.Columns) % BattleGrid.Columns;
+            int lanesToTry = bellEncounter ? 1 : BattleGrid.Columns;
+            for (int attempt = 0; attempt < lanesToTry; attempt++)
             {
                 int lane = (firstLane + attempt) % BattleGrid.Columns;
                 var start = new Vector2Int(lane, 0);
                 if (At(start) != null) continue;
                 int unlocked = Mathf.Min(EnemyUnlocks.Length, 2 + (Wave - 1) * 2);
                 var fleet = Mission?.Sea.Fleet;
-                var ability = fleet == null ? EnemyUnlocks[spawned % unlocked] :
+                var ability = bellEncounter ? (spawned == 0 ? BattleAbility.Keg : BattleAbility.Bell) :
+                    fleet == null ? EnemyUnlocks[spawned % unlocked] :
                     fleet[Mission.Stage == 2 && spawned % 5 == 4 ? fleet.Length - 1 : spawned % fleet.Length];
                 var spec = roster.First(item => item.ability == ability);
                 int health = spec.health + Mathf.Min(20, (Wave - 1) * (Mission == null ? 2 : 1));
@@ -320,7 +345,7 @@ namespace Rivals.Battlefield
                 };
                 Register(raised);
                 events.Add(new DefenseEvent(DefenseEventKind.Attack, attacker, target));
-                events.Add(new DefenseEvent(DefenseEventKind.Spawn, raised, raised.Cell));
+                events.Add(new DefenseEvent(DefenseEventKind.Revive, raised, raised.Cell));
                 return;
             }
 
@@ -336,7 +361,7 @@ namespace Rivals.Battlefield
             if (ability == BattleAbility.Vault) power++;
             if (ability == BattleAbility.Guard) attacker.Ward = Mathf.Min(3, attacker.Ward + 2);
             HurtOpponent(victim, attacker, power, events);
-            if (ability is BattleAbility.Chain or BattleAbility.Broadside or BattleAbility.Hull or BattleAbility.Keg)
+            if (SplashRadius(ability) > 0)
             {
                 HurtOpponent(At(target + Vector2Int.left), attacker, Mathf.Max(1, power - 1), events);
                 HurtOpponent(At(target + Vector2Int.right), attacker, Mathf.Max(1, power - 1), events);

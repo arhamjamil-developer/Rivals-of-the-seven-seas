@@ -36,6 +36,7 @@ namespace Rivals.Harbor
         public readonly int Index, SeaIndex, Stage, Seconds, Defeats, MinimumHull, Reward;
         public VoyageSea Sea => VoyageCampaign.Seas[SeaIndex];
         public string Name => Sea.Stages[Stage];
+        internal bool IsBellEncounter => SeaIndex == 2 && Stage == 0;
         public string Brief => $"Survive {Seconds}s and defeat {Defeats} enemies" +
             (MinimumHull > 1 ? $" with at least {MinimumHull} hull remaining." : ".");
 

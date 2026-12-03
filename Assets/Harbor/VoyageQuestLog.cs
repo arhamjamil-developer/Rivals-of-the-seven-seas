@@ -40,7 +40,9 @@ namespace Rivals.Harbor
 
         private void Render()
         {
-            renown.text = $"{VoyageProgress.Renown} Renown";
+            renown.resizeTextForBestFit = true;
+            renown.resizeTextMinSize = 8;
+            renown.text = $"{VoyageProgress.Renown} Renown\n{VoyageProgress.PennantProgress}";
             for (int i = 0; i < entries.Length; i++)
             {
                 var entry = entries[i];

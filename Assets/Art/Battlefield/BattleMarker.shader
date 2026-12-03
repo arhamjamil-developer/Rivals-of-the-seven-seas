@@ -6,6 +6,7 @@ Shader "Rivals/Battle Marker"
         _Burst ("Burst", Range(0,1)) = 0
         _Target ("Drop Target", Range(0,1)) = 0
         _Motion ("Motion", Range(0,1)) = 1
+        _Preview ("Preview Style", Float) = 0
     }
     SubShader
     {
@@ -23,6 +24,7 @@ Shader "Rivals/Battle Marker"
                 half _Burst;
                 half _Target;
                 half _Motion;
+                half _Preview;
             CBUFFER_END
             struct Attributes { float4 positionOS : POSITION; float2 uv : TEXCOORD0; };
             struct Varyings { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; };
@@ -35,7 +37,8 @@ Shader "Rivals/Battle Marker"
             }
             half4 Frag(Varyings input) : SV_Target
             {
-                float2 p = abs(input.uv * 2 - 1);
+                float2 centered = input.uv * 2 - 1;
+                float2 p = abs(centered);
                 float rim = max(p.x,p.y);
                 half fill = (1.0h - smoothstep(.75,1.0,rim)) * .19h;
                 half corner = (1.0h - smoothstep(.03,.10,abs(rim-.84))) * smoothstep(.5,.73,min(p.x,p.y));
@@ -49,6 +52,17 @@ Shader "Rivals/Battle Marker"
                 half ring = 1.0h - smoothstep(.025,.17,abs(length(p)-.58));
                 half alpha = saturate(lerp(stroke, ring, _Burst)) * _Tint.a;
                 half3 color = lerp(_Tint.rgb, lerp(_Tint.rgb, half3(.98,.94,.77), bracket * .32h), _Target);
+                if (_Preview > 1.5h)
+                {
+                    float chevron = abs(centered.y - (p.x - .27));
+                    alpha = (1 - smoothstep(.065, .12, chevron)) * (1 - smoothstep(.46, .58, p.x)) * .78h * _Tint.a;
+                }
+                else if (_Preview > 0)
+                {
+                    float diamond = abs(p.x + p.y - .44);
+                    float outline = 1 - smoothstep(.025, .067, diamond);
+                    alpha = (outline * .70h + fill * .48h) * _Preview * _Tint.a;
+                }
                 return half4(color * alpha, alpha);
             }
             ENDHLSL

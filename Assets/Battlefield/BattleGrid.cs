@@ -20,8 +20,24 @@ namespace Rivals.Battlefield
         [SerializeField] private bool reserveLandscapeDeck;
 
         private Vector2 laidOutSize;
+        private static readonly int WarningDim = Shader.PropertyToID("_WarningDim");
+        private MaterialPropertyBlock gridProperties;
+        private Renderer surfaceRenderer;
+        private bool warningDimmed;
 
         public Vector2 CellSize => new Vector2(laidOutSize.x / Columns, laidOutSize.y / Rows);
+
+        internal void SetWarningDim(bool dim)
+        {
+            if (warningDimmed == dim || !gridSurface) return;
+            surfaceRenderer ??= gridSurface.GetComponent<Renderer>();
+            if (!surfaceRenderer) return;
+            warningDimmed = dim;
+            gridProperties ??= new MaterialPropertyBlock();
+            surfaceRenderer.GetPropertyBlock(gridProperties);
+            gridProperties.SetFloat(WarningDim, dim ? 1 : 0);
+            surfaceRenderer.SetPropertyBlock(gridProperties);
+        }
 
         public bool TryGetCell(Vector3 worldPosition, out Vector2Int cell)
         {

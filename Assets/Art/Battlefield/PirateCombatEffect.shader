@@ -105,13 +105,28 @@ Shader "Rivals/Pirate Combat Effect"
                     hot = Band(length(links * float2(.88, 1.3)) - .62, .12) * (1 - smoothstep(.79, .97, abs(p.x)));
                     mask = saturate(hot + Band(p.y, .29) * (1 - smoothstep(.3, 1.0, abs(p.x))) * .30);
                 }
-                else // Enemy aim on the tile and an animated edge warning.
+                else if (_Shape < 8.5) // Inset warning stripes and a low-opacity countdown fill.
                 {
-                    float2 q = abs(p);
-                    float edge = max(q.x, q.y);
-                    hot = Band(edge - .79 + t * .07, .070) * smoothstep(.39, .62, min(q.x, q.y));
-                    mask = saturate(hot + (1 - smoothstep(.20, .86, edge)) * .22);
-                    life = smoothstep(0, .12, t) * (1 - smoothstep(.80, 1, t));
+                    float edge = max(abs(p.x), abs(p.y));
+                    float stripes = smoothstep(.28, .72, frac((p.x + p.y) * 5));
+                    float border = Band(edge - .80, .059);
+                    float fill = (1 - smoothstep(.72, .77, edge)) * (1 - smoothstep(t * 1.54 - .77, t * 1.54 - .69, p.y));
+                    hot = border * stripes;
+                    mask = saturate(border * (.42 + .58 * stripes) + fill * .22);
+                    life = 1;
+                }
+                else if (_Shape < 9.5) // Short directional cannon flash.
+                {
+                    float taper = smoothstep(-.42, .04, p.x) * (1 - smoothstep(.22, .94, p.x));
+                    float plume = abs(p.y) / max(.14, .49 - p.x * .30);
+                    hot = taper * (1 - smoothstep(.10, .53, plume));
+                    mask = max(hot, taper * (1 - smoothstep(.35, 1, plume)) * .7);
+                }
+                else // Pointed wood fragment with a narrow highlight.
+                {
+                    float shard = abs(p.y - .18 * p.x) + .65 * abs(p.x);
+                    mask = 1 - smoothstep(.48, .71, shard);
+                    hot = mask * .21 * smoothstep(-.25, .30, p.y);
                 }
                 half opacity = saturate(mask * life * _Tint.a) * (1 - smoothstep(.88, 1.0, max(abs(p.x), abs(p.y))));
                 half3 color = lerp(_Tint.rgb, half3(1,.95,.84), saturate(hot * .78));

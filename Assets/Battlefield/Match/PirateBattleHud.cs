@@ -37,6 +37,11 @@ namespace Rivals.Battlefield
         private PirateCardView dragView;
         private Outline dragRim;
         private int? dragPointer;
+        private Button energyResupply;
+        private Vector2 confirmMin, confirmMax;
+        private const float HullPulseDuration = .30f;
+        private float hullPulseUntil;
+        private Color hullColor;
 
         internal bool IsDraggingCard => dragPointer.HasValue;
 
@@ -44,6 +49,15 @@ namespace Rivals.Battlefield
         {
             this.match = match;
             confirm.onClick.AddListener(match.Continue);
+            var confirmRect = (RectTransform)confirm.transform;
+            confirmMin = confirmRect.anchorMin;
+            confirmMax = confirmRect.anchorMax;
+            energyResupply = Instantiate(confirm, confirm.transform.parent);
+            energyResupply.name = "Energy Resupply";
+            energyResupply.onClick = new Button.ButtonClickedEvent();
+            energyResupply.onClick.AddListener(() => match.ChooseResupply(false));
+            energyResupply.GetComponentInChildren<Text>().text = "Faster Energy";
+            energyResupply.gameObject.SetActive(false);
             for (int index = 0; index < deckUnits.Count; index++)
             {
                 int cardIndex = index;
@@ -64,9 +78,33 @@ namespace Rivals.Battlefield
                 var socket = Box("Card Art", slot, .022f, .025f, .978f, .975f);
                 var card = Instantiate(cardPrefab, socket);
                 card.Bind(profile);
+                AddRoleIcon(slot, deckUnits[index].ability);
                 cards.Add(new CardSlot { rect = slot, card = card, rim = backdrop, edge = edge, canvas = group });
             }
             ApplyLayout();
+        }
+
+        private void AddRoleIcon(RectTransform slot, BattleAbility ability)
+        {
+            var badge = Box("Crew Role", slot, .07f, .72f, .26f, .91f);
+            var plate = badge.gameObject.AddComponent<Image>();
+            plate.color = new Color32(12, 32, 43, 235);
+            plate.raycastTarget = false;
+            var text = Box("Role Icon", badge, 0, 0, 1, 1).gameObject.AddComponent<Text>();
+            text.font = message.font;
+            text.alignment = TextAnchor.MiddleCenter;
+            text.resizeTextForBestFit = true;
+            text.resizeTextMaxSize = 30;
+            text.resizeTextMinSize = 7;
+            text.raycastTarget = false;
+            (text.text, text.color) = ability switch
+            {
+                BattleAbility.Chain => ("✦", new Color32(255, 190, 107, 255)),
+                BattleAbility.Guard => ("■", new Color32(125, 221, 255, 255)),
+                BattleAbility.Delay => ("+", new Color32(168, 240, 184, 255)),
+                BattleAbility.Vault => ("▲", new Color32(255, 169, 160, 255)),
+                _ => ("◆", new Color32(255, 217, 144, 255))
+            };
         }
 
         internal bool BeginCardDrag(int index, PointerEventData data)
@@ -144,34 +182,38 @@ namespace Rivals.Battlefield
             dragView = Instantiate(cardPrefab, Box("Card Art", dragCard, .024f, .025f, .976f, .975f));
         }
 
-        public void Render(PirateDefenseRun run, int selected, string feedback)
+        public void Render(PirateDefenseRun run, int selected, string feedback, int guideCard = -1)
         {
             wave.text = $"WAVE {run.Wave}";
             hull.text = $"HULL  {run.Hull} / {PirateDefenseRun.MaxHull}";
             hullFill.rectTransform.anchorMax = new Vector2((float)run.Hull / PirateDefenseRun.MaxHull, 1);
-            hullFill.color = run.Hull <= 5 ? new Color32(230, 84, 84, 255) : new Color32(52, 184, 183, 255);
+            hullColor = run.Hull <= 5 ? new Color32(230, 84, 84, 255) : new Color32(52, 184, 183, 255);
             int seconds = Mathf.FloorToInt(run.Elapsed);
             elapsed.text = $"{seconds / 60:00}:{seconds % 60:00}";
             if (objective)
             {
                 var mission = run.Mission;
-                if (objective.gameObject.activeSelf != (mission != null)) objective.gameObject.SetActive(mission != null);
+                if (!objective.transform.parent.gameObject.activeSelf) objective.transform.parent.gameObject.SetActive(true);
+                if (!objective.gameObject.activeSelf) objective.gameObject.SetActive(true);
                 if (mission != null)
                 {
                     int hold = Mathf.Max(0, mission.Seconds - seconds);
                     string hullGoal = mission.MinimumHull > 1 ? $"   •   Keep {mission.MinimumHull} hull" : "";
                     objective.text = $"{mission.Sea.Name}   •   {run.Defeated}/{mission.Defeats} defeated   •   Hold {hold}s{hullGoal}";
                 }
+                else objective.text = Rivals.Harbor.VoyageProgress.BestWave > 0 ?
+                    $"PERSONAL BEST  ·  WAVE {Rivals.Harbor.VoyageProgress.BestWave}" : "ENDLESS DEFENSE";
             }
             energy.text = $"Energy  {run.Energy} / {PirateDefenseRun.MaxEnergy}";
             message.text = feedback;
             for (int index = 0; index < cards.Count; index++)
             {
                 var card = cards[index];
-                bool deploying = selected == index;
+                bool deploying = selected == index || guideCard == index;
                 card.rim.color = deploying ? new Color32(62, 48, 28, 255) : new Color32(23, 43, 59, 255);
                 card.edge.effectColor = deploying ? new Color32(251, 197, 90, 255) : Color.clear;
-                card.canvas.alpha = run.Phase != DefensePhase.Playing || run.CardReady(index) ? 1f : .67f;
+                card.canvas.alpha = guideCard >= 0 && guideCard != index ? .55f :
+                    run.Phase != DefensePhase.Playing || run.CardReady(index) ? 1f : .67f;
                 bool atSea = run.InPlay(index);
                 string footer = atSea ? "AT SEA" : run.Cooldown(index) > 0
                     ? $"READY IN {Mathf.CeilToInt(run.Cooldown(index))}S"
@@ -189,11 +231,34 @@ namespace Rivals.Battlefield
             overlay.SetActive(true);
         }
 
-        public void HideOverlay() => overlay.SetActive(false);
+        internal void ShowResupply(int repair)
+        {
+            ShowOverlay("Wave 3 Resupply", "Choose one. Repairs restore hull now. Faster Energy lasts one wave.",
+                repair > 0 ? $"Repair +{repair} Hull" : "Hull Full");
+            Anchor((RectTransform)confirm.transform, .08f, .07f, .475f, .27f);
+            Anchor((RectTransform)energyResupply.transform, .525f, .07f, .92f, .27f);
+            confirm.interactable = repair > 0;
+            energyResupply.gameObject.SetActive(true);
+        }
+
+        public void HideOverlay()
+        {
+            overlay.SetActive(false);
+            if (!energyResupply || !energyResupply.gameObject.activeSelf) return;
+            energyResupply.gameObject.SetActive(false);
+            confirm.interactable = true;
+            Anchor((RectTransform)confirm.transform, confirmMin.x, confirmMin.y, confirmMax.x, confirmMax.y);
+        }
+
+        internal void PulseHull() => hullPulseUntil = Time.time + HullPulseDuration;
+
+        internal void ClearHullPulse() => hullPulseUntil = 0;
 
         private void LateUpdate()
         {
             ApplyLayout();
+            float pulse = Mathf.Clamp01((hullPulseUntil - Time.time) / HullPulseDuration);
+            hullFill.color = Color.Lerp(hullColor, new Color32(255, 160, 100, 255), pulse * .78f);
             if (IsDraggingCard && (Time.timeScale <= 0 || match.Run.Phase != DefensePhase.Playing)) FinishCardDrag(null);
         }
 

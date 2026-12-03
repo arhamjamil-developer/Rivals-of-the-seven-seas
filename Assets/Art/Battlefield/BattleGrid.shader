@@ -7,6 +7,7 @@ Shader "Rivals/Battle Grid"
         _EnemyLine ("Enemy Grid Lines", Color) = (1, 0.43, 0.43, 1)
         _CrewLine ("Crew Grid Lines", Color) = (0.32, 0.83, 1, 1)
         _Gold ("Divider Light", Color) = (1, 0.65, 0.22, 1)
+        [PerRendererData] _WarningDim ("Warning Dim", Range(0,1)) = 0
     }
 
     SubShader
@@ -32,6 +33,7 @@ Shader "Rivals/Battle Grid"
                 half4 _EnemyLine;
                 half4 _CrewLine;
                 half4 _Gold;
+                half _WarningDim;
             CBUFFER_END
 
             struct Attributes
@@ -101,7 +103,8 @@ Shader "Rivals/Battle Grid"
                 half dividerMask = smoothstep(-2.5 * size, 0.3, inset.x);
                 half3 goldCore = lerp(_Gold.rgb, half3(1.0h, 1.0h, 0.70h), 0.78h);
                 color = Over(color, _Gold.rgb, Glow(divider, 7.0 * size) * dividerMask * 0.74h);
-                return Over(color, goldCore, Stroke(divider, 1.03 * size) * dividerMask * 0.99h);
+                color = Over(color, goldCore, Stroke(divider, 1.03 * size) * dividerMask * 0.99h);
+                return color * lerp(0.67h, 0.44h, _WarningDim);
             }
             ENDHLSL
         }

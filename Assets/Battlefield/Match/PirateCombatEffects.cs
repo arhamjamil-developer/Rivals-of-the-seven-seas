@@ -5,7 +5,7 @@ namespace Rivals.Battlefield
 {
     internal sealed class PirateCombatEffects
     {
-        private enum Shape { Burst, Slash, Shot, Foam, Sigil, Guard, Smoke, Chain, Aim }
+        private enum Shape { Burst, Slash, Shot, Foam, Sigil, Guard, Smoke, Chain, Aim, Muzzle, Splinter }
 
         private sealed class Effect
         {
@@ -15,6 +15,8 @@ namespace Rivals.Battlefield
             public Color color;
             public Shape shape;
             public float start, lifetime, growth;
+            public DefenseUnit attacker;
+            public Vector2Int cell;
         }
 
         private sealed class DamageLabel
@@ -38,11 +40,13 @@ namespace Rivals.Battlefield
         private static readonly Color Violet = new Color32(166, 126, 247, 255);
         private static readonly Color Danger = new Color32(250, 72, 77, 222);
 
-        private readonly Effect[] pool = new Effect[32];
+        private const int ImpactCapacity = 48;
+        // Up to 15 enemies can wind up at once, with up to three warning tiles each.
+        private readonly Effect[] pool = new Effect[ImpactCapacity + 45];
         private readonly DamageLabel[] damageLabels = new DamageLabel[16];
         private readonly MaterialPropertyBlock material = new();
         private readonly BattleGrid grid;
-        private int cursor, damageCursor;
+        private int cursor, warningCursor, damageCursor;
 
         public PirateCombatEffects(BattleGrid grid, Transform parent, Mesh mesh, Material artMaterial)
         {
@@ -123,15 +127,29 @@ namespace Rivals.Battlefield
             Color color = ColorFor(ability);
             if (!unit.Crew && unit.Cast == DefenseCast.Damage)
             {
-                At(Shape.Aim, to, Danger, duration + .04f, new Vector2(.94f, .94f), 0, .05f);
-                if (ability is BattleAbility.Keg or BattleAbility.Broadside or BattleAbility.Hull)
-                    for (int side = -1; side <= 1; side += 2)
-                    {
-                        var splash = cell + Vector2Int.right * side;
-                        if (PirateDefenseRun.Inside(splash)) At(Shape.Aim, Center(splash), new Color32(219, 74, 83, 170), duration + .04f, Vector2.one * .80f, 0, 0);
-                    }
+                int radius = PirateDefenseRun.SplashRadius(ability);
+                for (int side = -radius; side <= radius; side++)
+                {
+                    var marked = cell + Vector2Int.right * side;
+                    if (!PirateDefenseRun.Inside(marked)) continue;
+                    var point = Center(marked);
+                    var warning = Spawn(Shape.Aim, point, point, Danger, duration, Vector2.one, 0, 0, 0);
+                    warning.attacker = unit;
+                    warning.cell = marked;
+                }
             }
-            if (ability is BattleAbility.Chain or BattleAbility.Broadside or BattleAbility.Keg)
+            if (ability == BattleAbility.Chain)
+            {
+                float heading = Heading(from, to);
+                At(Shape.Muzzle, from, Gold, .16f, new Vector2(.76f, .46f), heading, .16f);
+                Spawn(Shape.Chain, from, to, Gold, duration, new Vector2(.9f, .31f), heading, 0, 0);
+            }
+            else if (ability == BattleAbility.Bell && unit.Cast == DefenseCast.Raise)
+            {
+                At(Shape.Sigil, from, Violet, .44f, Vector2.one * .84f, 0, .25f);
+                Spawn(Shape.Sigil, from, to, Violet, duration, Vector2.one * .65f, 0, 0, .32f);
+            }
+            else if (ability is BattleAbility.Broadside or BattleAbility.Keg)
                 Spawn(Shape.Shot, from, to, color, duration, new Vector2(.86f, .38f), Heading(from, to), 0, .05f);
             else if (ability is BattleAbility.Bind or BattleAbility.Delay)
             {
@@ -151,12 +169,25 @@ namespace Rivals.Battlefield
             switch (ability)
             {
                 case BattleAbility.Chain:
+                    At(Shape.Burst, to, Gold, .34f, Vector2.one * .85f, angle, .36f);
+                    At(Shape.Foam, to, Sea, .43f, new Vector2(1.04f, .67f), 0, .32f);
+                    break;
                 case BattleAbility.Broadside:
+                    int radius = PirateDefenseRun.SplashRadius(ability);
+                    for (int side = -radius; side <= radius; side++)
+                    {
+                        var splash = cell + Vector2Int.right * side;
+                        if (!PirateDefenseRun.Inside(splash)) continue;
+                        var point = Center(splash);
+                        float delay = side == 0 ? 0 : side < 0 ? .05f : .10f;
+                        Spawn(Shape.Burst, point, point, Fire, .41f, Vector2.one * .90f, angle, delay, .38f);
+                    }
+                    At(Shape.Muzzle, from, Gold, .22f, new Vector2(.94f, .55f), angle, .23f);
+                    break;
                 case BattleAbility.Keg:
                     At(Shape.Burst, to, color, .44f, Vector2.one * 1.30f, angle, .62f);
                     Spawn(Shape.Smoke, to, to + Vector3.up * .14f, new Color32(175, 119, 100, 211), .67f,
                         new Vector2(1.16f, .94f), 0, .20f, .38f);
-                    if (ability != BattleAbility.Keg) At(Shape.Burst, from, Gold, .23f, Vector2.one * .75f, angle, .36f);
                     break;
                 case BattleAbility.Vault:
                     At(Shape.Slash, to, color, .35f, Vector2.one * 1.16f, angle - 19, .22f);
@@ -180,8 +211,7 @@ namespace Rivals.Battlefield
                     At(Shape.Burst, to, Gold, .26f, Vector2.one * .67f, angle, .28f);
                     break;
                 case BattleAbility.Bell:
-                    At(Shape.Sigil, from, color, .58f, Vector2.one * 1.26f, 0, .44f);
-                    Spawn(Shape.Sigil, to, to, Violet, .60f, Vector2.one * 1.09f, 9, .10f, .44f);
+                    if (unit.Cast != DefenseCast.Raise) At(Shape.Sigil, to, Violet, .46f, Vector2.one * .80f, 0, .27f);
                     break;
                 case BattleAbility.Graft:
                 case BattleAbility.Bloom:
@@ -220,11 +250,27 @@ namespace Rivals.Battlefield
             At(Shape.Sigil, Center(cell), Haunted, .59f, Vector2.one * 1.05f, 0, .34f);
         }
 
+        public void Revive(Vector2Int cell)
+        {
+            var point = Center(cell);
+            At(Shape.Sigil, point, Violet, .65f, Vector2.one * .88f, 0, .42f);
+            At(Shape.Foam, point, Violet, .52f, new Vector2(.9f, .52f), 0, .35f);
+
+            bool left = cell.x < BattleGrid.Columns / 2;
+            var edge = Center(new Vector2Int(left ? 0 : BattleGrid.Columns - 1, cell.y));
+            edge.x += (left ? -.91f : .91f) * grid.CellSize.x;
+            At(Shape.Smoke, edge, new Color32(166, 126, 247, 91), .72f, new Vector2(.72f, .76f), 0, .12f);
+        }
+
         public void Breach(Vector3 atHull, int damage)
         {
-            At(Shape.Burst, atHull, Fire, .55f, new Vector2(1.85f, 1.45f), 12, .48f);
-            Spawn(Shape.Smoke, atHull, atHull + Vector3.up * .30f, new Color32(191, 107, 84, 216), .75f,
-                new Vector2(1.74f, 1.15f), 0, .06f, .42f);
+            At(Shape.Foam, atHull, Sea, .51f, new Vector2(1.34f, .65f), 0, .34f);
+            for (int i = -2; i <= 2; i++)
+            {
+                var end = atHull + new Vector3(i * .17f * grid.CellSize.x, (.56f - .13f * Mathf.Abs(i)) * grid.CellSize.y, 0);
+                Spawn(Shape.Splinter, atHull, end, new Color32(225, 153, 89, 255), .38f + .04f * Mathf.Abs(i),
+                    new Vector2(.18f, .074f), Heading(atHull, end), Mathf.Abs(i) * .018f, -.25f);
+            }
             ShowDamage(atHull, damage, true);
         }
 
@@ -240,17 +286,26 @@ namespace Rivals.Battlefield
             foreach (var label in damageLabels) label.text.gameObject.SetActive(false);
         }
 
-        public void Draw(float now, bool reducedMotion)
+        public bool Draw(float now, bool reducedMotion)
         {
             var cell = grid.CellSize;
+            bool hasWarning = false;
             foreach (var effect in pool)
             {
                 if (!effect.art.enabled) continue;
                 float age = (now - effect.start) / effect.lifetime;
-                if (age >= 1) { effect.art.enabled = false; continue; }
+                if (age >= 1 || effect.attacker != null && (!effect.attacker.Alive || effect.attacker.ImpactAt <= 0))
+                {
+                    effect.art.enabled = false;
+                    continue;
+                }
+                if (age < 0) continue;
                 float t = Mathf.Clamp01(age);
-                float grow = 1 + effect.growth * (1 - (1 - t) * (1 - t));
-                effect.art.transform.position = Vector3.Lerp(effect.from, effect.to, t);
+                float grow = reducedMotion ? 1 : 1 + effect.growth * (1 - (1 - t) * (1 - t));
+                bool warning = effect.shape == Shape.Aim;
+                hasWarning |= warning;
+                effect.art.transform.position = warning ? Center(effect.cell) :
+                    Vector3.Lerp(effect.from, effect.to, reducedMotion && effect.shape == Shape.Splinter ? .5f : t);
                 effect.art.transform.localScale = new Vector3(effect.size.x * cell.x * grow, effect.size.y * cell.y * grow, 1);
                 material.SetColor(Tint, effect.color);
                 material.SetFloat(Style, (float)effect.shape);
@@ -275,16 +330,20 @@ namespace Rivals.Battlefield
                 float rise = reducedMotion ? 0 : grid.CellSize.y * .32f * (1 - (1 - progress) * (1 - progress));
                 label.text.transform.position = label.position + Vector3.up * rise;
             }
+            return hasWarning;
         }
 
         private void At(Shape shape, Vector3 center, Color color, float lifetime, Vector2 size, float heading, float growth) =>
             Spawn(shape, center, center, color, lifetime, size, heading, 0, growth);
 
-        private void Spawn(Shape shape, Vector3 from, Vector3 to, Color color, float lifetime, Vector2 size,
+        private Effect Spawn(Shape shape, Vector3 from, Vector3 to, Color color, float lifetime, Vector2 size,
             float heading, float delay, float growth)
         {
-            var fx = pool[cursor];
-            cursor = (cursor + 1) % pool.Length;
+            bool warning = shape == Shape.Aim;
+            var fx = pool[warning ? ImpactCapacity + warningCursor : cursor];
+            if (warning) warningCursor = (warningCursor + 1) % (pool.Length - ImpactCapacity);
+            else cursor = (cursor + 1) % ImpactCapacity;
+            fx.attacker = null;
             fx.from = from;
             fx.to = to;
             fx.size = size;
@@ -295,7 +354,9 @@ namespace Rivals.Battlefield
             fx.growth = growth;
             fx.art.transform.SetPositionAndRotation(from, Quaternion.Euler(0, 0, heading));
             fx.art.transform.localScale = Vector3.zero;
+            fx.art.sortingOrder = warning ? 24 : 53;
             fx.art.enabled = true;
+            return fx;
         }
 
         private static float Heading(Vector3 from, Vector3 to) => Mathf.Atan2(to.y - from.y, to.x - from.x) * Mathf.Rad2Deg;

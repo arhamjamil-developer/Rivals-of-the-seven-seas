@@ -75,7 +75,9 @@ namespace Rivals.Harbor
                 route.title.text = phase.Name;
                 route.objective.text = $"Hold {phase.Seconds}s  ·  Defeat {phase.Defeats}" +
                     (phase.MinimumHull > 1 ? $"\nKeep {phase.MinimumHull} hull" : "");
-                route.status.text = cleared ? "Cleared" : open ? $"+{phase.Reward} Renown" : "Locked";
+                int bestHull = VoyageProgress.BestHull(phase.Index);
+                route.status.text = bestHull >= VoyageProgress.GoldMedalHull ? "Gold medal" :
+                    bestHull > 0 ? $"Best: {bestHull} hull" : cleared ? "Cleared" : open ? $"+{phase.Reward} Renown" : "Locked";
                 route.status.color = cleared ? sea.Tint : open ? new Color32(255, 215, 135, 255) :
                     new Color32(167, 174, 181, 255);
             }
