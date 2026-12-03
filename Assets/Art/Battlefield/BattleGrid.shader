@@ -87,17 +87,17 @@ Shader "Rivals/Battle Grid"
                 float2 tileUV = frac(board * float2(4, 8));
                 float2 cellPixel = pixel * float2(4, 8);
                 float2 lineXY = min(tileUV, 1.0 - tileUV) / cellPixel;
-                half fillOpacity = inside * lerp(0.21h, 0.15h, enemySide);
-                half4 color = half4(fill * fillOpacity, fillOpacity);
+                half fillOpacity = inside * lerp(0.31h, 0.27h, enemySide);
+                half4 color = half4(fill * 0.70h * fillOpacity, fillOpacity);
 
-                // The edge and inner lines share one thin, near-white core with a colored falloff.
+                // Keep the grid visible while leaving the pieces and deployment markers brightest.
                 float borderDistance = abs(edge);
                 float lineDistance = lerp(borderDistance, min(lineXY.x, lineXY.y), inside);
                 float radius = lerp(0.80, 0.95, Glow(borderDistance, 2.6 * size)) * size;
                 half junction = inside * Glow(max(lineXY.x, lineXY.y), 3.4 * size);
-                half3 core = lerp(light, 1.0h, 0.68h + 0.24h * junction);
-                color = Over(color, light, Glow(lineDistance, 5.0 * size) * 0.56h);
-                color = Over(color, core, Stroke(lineDistance, radius) * 0.98h);
+                half3 core = lerp(light, 1.0h, 0.47h + 0.19h * junction);
+                color = Over(color, light, Glow(lineDistance, 4.0 * size) * 0.34h);
+                color = Over(color, core, Stroke(lineDistance, radius) * 0.82h);
 
                 float divider = abs(board.y - 0.5) / pixel.y;
                 half dividerMask = smoothstep(-2.5 * size, 0.3, inset.x);

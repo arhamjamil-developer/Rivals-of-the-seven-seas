@@ -9,7 +9,7 @@ namespace Rivals.Harbor
 
         private AudioSource current, outgoing;
         private float blend = 1;
-        private bool paused;
+        private bool paused, inBattle;
 
         private void OnEnable() => VoyageSettings.Changed += Apply;
         private void OnDisable() => VoyageSettings.Changed -= Apply;
@@ -32,6 +32,12 @@ namespace Rivals.Harbor
         public void Duck(bool enabled)
         {
             paused = enabled;
+            Apply();
+        }
+
+        internal void SetBattleMix(bool enabled)
+        {
+            inBattle = enabled;
             Apply();
         }
 
@@ -68,7 +74,8 @@ namespace Rivals.Harbor
             float music = .84f * Gain(VoyageSettings.Music) * (paused ? .48f : 1);
             if (current != null) current.volume = music * blend;
             if (outgoing != null) outgoing.volume = music * (1 - blend);
-            if (ambience != null) ambience.volume = .44f * Gain(VoyageSettings.Ambience);
+            if (ambience != null)
+                ambience.volume = (paused ? .16f : inBattle ? .25f : .44f) * Gain(VoyageSettings.Ambience);
             if (effects != null) effects.volume = Gain(VoyageSettings.Effects);
         }
     }

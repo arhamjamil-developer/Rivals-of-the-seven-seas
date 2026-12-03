@@ -61,7 +61,9 @@ namespace Rivals.Battlefield
             ResetGesture();
         }
 
-        private void OnDisable()
+        private void OnDisable() => CancelGesture();
+
+        internal void CancelGesture()
         {
             if (gesture == Gesture.Deploy && pointer.HasValue) hud.CancelCardDrag(pointer.Value);
             if (gesture == Gesture.Scroll && EventSystem.current)

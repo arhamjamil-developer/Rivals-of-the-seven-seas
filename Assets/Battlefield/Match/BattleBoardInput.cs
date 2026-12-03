@@ -12,7 +12,7 @@ namespace Rivals.Battlefield
 
         internal void CenterView()
         {
-            lookingPointer = null;
+            CancelPan();
             grid.CenterView();
         }
 
@@ -41,7 +41,9 @@ namespace Rivals.Battlefield
             if (lookingPointer == eventData.pointerId) lookingPointer = null;
         }
 
-        private void OnDisable() => lookingPointer = null;
+        internal void CancelPan() => lookingPointer = null;
+
+        private void OnDisable() => CancelPan();
 
         internal bool TryGetCell(Vector2 screen, out Vector2Int cell)
         {

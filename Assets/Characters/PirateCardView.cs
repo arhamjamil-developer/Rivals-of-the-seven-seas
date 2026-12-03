@@ -16,6 +16,7 @@ namespace Rivals.Characters
         {
             portrait.sprite = unit.Portrait;
             title.text = unit.DisplayName;
+            SetPortraitDim(1);
             RivalsUiTheme.UseDisplay(title);
             bool crew = unit.Faction == PirateFaction.Crew;
             SetFooter(crew ? "CREW" : "ENEMY", crew ? new Color32(141, 234, 233, 255) : new Color32(247, 160, 148, 255));
@@ -47,6 +48,8 @@ namespace Rivals.Characters
             return RivalsUiTheme.Label(RivalsUiTheme.Box("Label", badge, .045f, .06f, .955f, .93f),
                 faction.font, "", maxSize, RivalsUiTheme.Cream);
         }
+
+        internal void SetPortraitDim(float brightness) => portrait.color = new Color(brightness, brightness, brightness, 1);
 
         public void SetFooter(string text, Color color)
         {

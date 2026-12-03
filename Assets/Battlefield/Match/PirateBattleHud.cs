@@ -85,6 +85,12 @@ namespace Rivals.Battlefield
             emergencyPatch.onClick.AddListener(match.EmergencyRepair);
             emergencyPatch.gameObject.SetActive(false);
             RivalsUiTheme.UseDisplay(overlayTitle);
+            var overlayPanel = (RectTransform)overlayText.transform.parent;
+            if (overlayPanel.TryGetComponent<Image>(out var panelImage))
+            {
+                bool blocksInput = panelImage.raycastTarget;
+                RivalsUiTheme.Plate(overlayPanel).raycastTarget = blocksInput;
+            }
             RivalsUiTheme.StyleButton(confirm, true);
             RivalsUiTheme.StyleButton(energyResupply);
             overlayButton.color = RivalsUiTheme.Ink;
@@ -248,10 +254,11 @@ namespace Rivals.Battlefield
         private DragState dragState;
         private float dragStateAt;
         private Vector2 dragGoal, dragFrom;
+        private float dragScaleFrom;
         private bool dragValid;
         private int dragIndex = -1;
         private CanvasGroup dragGroup;
-        private const float DropDuration = .16f, ReturnDuration = .2f;
+        private const float DropDuration = .11f, ReturnDuration = .14f;
 
         private Vector2 SlotPosition(int index)
         {
@@ -271,21 +278,20 @@ namespace Rivals.Battlefield
             {
                 case DragState.Following:
                 {
-                    float follow = reduced ? 1 : 1 - Mathf.Exp(-28 * Time.unscaledDeltaTime);
+                    float follow = reduced ? 1 : 1 - Mathf.Exp(-55 * Time.unscaledDeltaTime);
                     dragCard.anchoredPosition = Vector2.Lerp(dragCard.anchoredPosition, dragGoal, follow);
-                    float lift = reduced ? 1 : Mathf.SmoothStep(.8f, 1f, Mathf.Clamp01(age / .12f));
-                    float target = lift * (dragValid ? .9f : 1f);
-                    float scale = Mathf.MoveTowards(dragCard.localScale.x, target, Time.unscaledDeltaTime * 3f);
-                    if (age < .12f) scale = lift;
+                    float target = dragValid ? .9f : 1f;
+                    float scale = reduced ? target : Mathf.MoveTowards(dragCard.localScale.x, target, Time.unscaledDeltaTime * 5f);
                     dragCard.localScale = Vector3.one * scale;
                     dragCard.localRotation = reduced ? Quaternion.identity :
-                        Quaternion.Euler(0, 0, Mathf.Clamp((dragCard.anchoredPosition.x - dragGoal.x) * .08f, -7, 7));
+                        Quaternion.Euler(0, 0, Mathf.Clamp((dragCard.anchoredPosition.x - dragGoal.x) * .06f, -4, 4));
                     break;
                 }
                 case DragState.Dropping:
                 {
                     float t = Mathf.Clamp01(age / DropDuration);
-                    dragCard.localScale = Vector3.one * Mathf.Lerp(.9f, .35f, t * t);
+                    dragCard.anchoredPosition = Vector2.Lerp(dragFrom, dragGoal, 1 - (1 - t) * (1 - t));
+                    dragCard.localScale = Vector3.one * Mathf.Lerp(dragScaleFrom, .35f, t);
                     dragCard.localRotation = Quaternion.identity;
                     dragGroup.alpha = .94f * (1 - t);
                     if (t >= 1) HideDragCard();
@@ -296,7 +302,7 @@ namespace Rivals.Battlefield
                     float t = Mathf.Clamp01(age / ReturnDuration);
                     float eased = 1 - (1 - t) * (1 - t);
                     dragCard.anchoredPosition = Vector2.Lerp(dragFrom, SlotPosition(dragIndex), eased);
-                    dragCard.localScale = Vector3.one * Mathf.Lerp(1, .75f, eased);
+                    dragCard.localScale = Vector3.one * Mathf.Lerp(dragScaleFrom, .75f, eased);
                     dragCard.localRotation = Quaternion.identity;
                     dragGroup.alpha = .94f * (1 - eased * .7f);
                     if (t >= 1) HideDragCard();
@@ -320,12 +326,23 @@ namespace Rivals.Battlefield
         internal void EndCardDrag(PointerEventData data)
         {
             if (data.pointerId != dragPointer) return;
+            MoveCardDrag(data);
             FinishCardDrag(DropCell(data));
         }
 
         internal void CancelCardDrag(int pointer)
         {
             if (pointer == dragPointer) FinishCardDrag(null);
+        }
+
+        internal void CancelPointerInteractions()
+        {
+            boardInput?.CancelPan();
+            foreach (var card in cards)
+                if (card.rect && card.rect.TryGetComponent<PirateCardDrag>(out var drag)) drag.CancelGesture();
+            if (IsDraggingCard) FinishCardDrag(null);
+            HideDragCard();
+            deck.StopMovement();
         }
 
         private static Vector2Int? DropCell(PointerEventData data)
@@ -347,6 +364,7 @@ namespace Rivals.Battlefield
             dragState = deployed ? DragState.Dropping : DragState.Returning;
             dragStateAt = Time.unscaledTime;
             dragFrom = dragCard.anchoredPosition;
+            dragScaleFrom = dragCard.localScale.x;
         }
 
         private void CreateDragCard()
@@ -394,14 +412,15 @@ namespace Rivals.Battlefield
                 card.rim.color = deploying ? new Color32(255, 231, 174, 255) : Color.white;
                 card.edge.effectColor = deploying ? new Color32(251, 197, 90, 255) : Color.clear;
                 card.canvas.alpha = dragState == DragState.Following && dragIndex == index ? .38f :
-                    guideCard >= 0 && guideCard != index ? .55f :
-                    run.Phase != DefensePhase.Playing || run.CardReady(index) ? 1f : .74f;
+                    guideCard >= 0 && guideCard != index ? .65f : 1f;
                 bool atSea = run.InPlay(index);
+                bool ready = run.CardReady(index);
+                card.card.SetPortraitDim(run.Phase == DefensePhase.Playing && !ready ? (atSea ? .55f : .72f) : 1f);
                 string footer = atSea ? "AT SEA" : run.Cooldown(index) > 0
                     ? $"READY IN {Mathf.CeilToInt(run.Cooldown(index))}S"
                     : $"{run.CrewCards[index].energy} ENERGY";
                 card.card.SetFooter(footer, atSea ? new Color32(135, 213, 225, 255) :
-                    run.CardReady(index) ? RivalsUiTheme.Cream : new Color32(220, 186, 162, 255));
+                    ready ? RivalsUiTheme.Cream : new Color32(220, 186, 162, 255));
             }
         }
 

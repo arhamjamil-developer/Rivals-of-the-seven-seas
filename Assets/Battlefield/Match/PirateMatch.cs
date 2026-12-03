@@ -135,6 +135,8 @@ namespace Rivals.Battlefield
 
         private void OnApplicationQuit() => RecordProgress();
 
+        internal void CancelPointerInteractions() => hud.CancelPointerInteractions();
+
         internal void RecordProgress()
         {
             if (recorded || practice || InTutorial || Run == null || Run.Phase == DefensePhase.Ready) return;
@@ -179,6 +181,7 @@ namespace Rivals.Battlefield
         {
             hud.CenterView();
             Run.Begin();
+            voyageAudio?.SetBattleMix(true);
             startingBestWave = VoyageProgress.BestWave;
             startingBestHull = Run.Mission == null ? 0 : VoyageProgress.BestHull(Run.Mission.Index);
             startingRenown = VoyageProgress.Renown;
@@ -305,7 +308,7 @@ namespace Rivals.Battlefield
             if (dropPreview != cell)
             {
                 dropPreview = cell;
-                Refresh();
+                RefreshMarkers(dragged);
             }
             return cell.HasValue && CanDrop(dragged, cell.Value);
         }
@@ -411,6 +414,7 @@ namespace Rivals.Battlefield
             if (Run.Phase != DefensePhase.Playing && !ended)
             {
                 ended = true;
+                voyageAudio?.SetBattleMix(false);
                 var mission = Run.Mission;
                 bool won = Run.Phase == DefensePhase.Won;
                 bool firstClear = won && !VoyageProgress.IsCleared(mission.Index);
@@ -420,7 +424,7 @@ namespace Rivals.Battlefield
                 if (won)
                 {
                     message = "Mission complete.";
-                    audioFx.PlayOneShot(waveBell, .8f);
+                    audioFx.PlayOneShot(waveBell, .9f);
                     string reward = firstClear ? $"\n+{mission.Reward} Renown" : "";
                     string medal = startingBestHull >= VoyageProgress.GoldMedalHull ?
                         $"Gold medal · Best: {VoyageProgress.BestHull(mission.Index)} hull" :
@@ -555,8 +559,8 @@ namespace Rivals.Battlefield
                         piece.followUntil = piece.settleAt = Time.time + FollowThrough;
                         piece.actor.FollowThrough(FollowThrough);
                         combat?.Impact(change.Unit, change.Cell);
-                        audioFx.PlayOneShot(change.Unit.Spec.ability is BattleAbility.Chain or BattleAbility.Keg or BattleAbility.Broadside or BattleAbility.Volley
-                            ? blastSound : clashSound, .46f);
+                        bool heavy = change.Unit.Spec.ability is BattleAbility.Chain or BattleAbility.Keg or BattleAbility.Broadside or BattleAbility.Volley;
+                        audioFx.PlayOneShot(heavy ? blastSound : clashSound, heavy ? .42f : .28f);
                         break;
                     case DefenseEventKind.Hit:
                         combat?.Hit(change.Cell, change.Amount == 0, false);
@@ -685,7 +689,7 @@ namespace Rivals.Battlefield
                 if (!reducedMotion && unit.Alive)
                 {
                     float breath = Mathf.Sin(Time.time * 3.6f + piece.phase);
-                    float strike = Mathf.Sin(Mathf.PI * Mathf.Sqrt(follow));
+                    float strike = Mathf.Sin(Mathf.PI * .5f * follow);
                     position += piece.swing * (strike - charge * .42f);
                     position.y += cell.y * (.019f * breath + .064f * Mathf.Abs(step) + .24f * landing * landing);
                     float squash = .105f * Mathf.Sin(landing * Mathf.PI * 2) + .045f * charge - .065f * strike + .024f * hit;
@@ -757,9 +761,14 @@ namespace Rivals.Battlefield
         private void Refresh()
         {
             int activeCard = dragged >= 0 ? dragged : selected;
+            hud.Render(Run, activeCard, dragged >= 0 ? "Release on a lit tile to deploy." : message, GuideCard);
+            RefreshMarkers(activeCard);
+        }
+
+        private void RefreshMarkers(int activeCard)
+        {
             bool ready = activeCard >= 0 && Run.CardReady(activeCard) && !Run.ResupplyPending;
             bool reducedMotion = VoyageSettings.ReducedMotion;
-            hud.Render(Run, activeCard, dragged >= 0 ? "Release on a lit tile to deploy." : message, GuideCard);
             var origin = dragged >= 0 ? dropPreview : GuideCard >= 0 ? GuideTile : tapPreview;
             bool showsRange = ready && origin.HasValue && CanDrop(activeCard, origin.Value);
             var aim = origin.GetValueOrDefault();

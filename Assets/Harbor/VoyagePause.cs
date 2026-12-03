@@ -45,14 +45,17 @@ namespace Rivals.Harbor
             else HarborMenu.Place(continueButton, .19f, .07f, .81f, .27f);
         }
 
-        private void Pause()
+        private void Pause() => Pause(true);
+
+        private void Pause(bool playClick)
         {
-            if (paused || match.InTutorial || match.Run?.Phase != DefensePhase.Playing || match.Run.ResupplyPending) return;
-            audio.Click();
+            if (loading || paused || match.InTutorial || match.Run?.Phase != DefensePhase.Playing || match.Run.ResupplyPending) return;
+            if (playClick) audio.Click();
             beforePause = Time.timeScale;
             Time.timeScale = 0;
             audio.Duck(true);
             paused = true;
+            match.CancelPointerInteractions();
             panel.SetActive(true);
         }
 
@@ -82,7 +85,21 @@ namespace Rivals.Harbor
         {
             if (!suspended) return;
             VoyageSettings.Save();
-            if (!loading) Pause();
+            PauseForInterruption();
+        }
+
+        private void OnApplicationFocus(bool focused)
+        {
+            if (!focused && Application.isMobilePlatform) PauseForInterruption();
+        }
+
+        private void PauseForInterruption()
+        {
+            if (loading || match.Run == null) return;
+            if (paused || match.InTutorial || match.Run.Phase != DefensePhase.Playing || match.Run.ResupplyPending)
+                match.CancelPointerInteractions();
+            else
+                Pause(false);
         }
 
         private void OnDestroy()

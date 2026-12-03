@@ -257,7 +257,7 @@ namespace Rivals.Harbor
         {
             fade.blocksRaycasts = true;
             float start = fade.alpha;
-            float duration = VoyageSettings.ReducedMotion ? .08f : .31f;
+            float duration = VoyageSettings.ReducedMotion ? .06f : .18f;
             for (float t = 0; t < duration; t += Time.unscaledDeltaTime)
             {
                 fade.alpha = Mathf.Lerp(start, target, Mathf.SmoothStep(0, 1, t / duration));
